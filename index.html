@@ -3,796 +3,272 @@
 <html lang="es">
 <head>
 <meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1.0">
-<meta name="theme-color" content="#17130f">
-<title>CRONONAUTA | DeHistoriasyGuerras</title>
-<link rel="preconnect" href="https://fonts.googleapis.com">
-<link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@400;600;700;800&family=Crimson+Text:wght@400;600;700&display=swap" rel="stylesheet">
-
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="theme-color" content="#09131e">
+<title>Crononauta — DeHistoriasyGuerras</title>
 <style>
-:root{
- --gold:#d8b46b;--gold2:#f3dba3;--dark:#17130f;
- --cream:#f0e5cd;--muted:#c0ae8e;--red:#a34238;
-}
+:root{--bg:#08121d;--panel:#122333;--panel2:#1b3042;--gold:#e4c78c;--ink:#f4f0e7;--muted:#bac5ce;--line:#66583e;--red:#b94a42;--green:#4b9879}
 *{box-sizing:border-box}
-body{margin:0;background:#15110e;color:var(--cream);font-family:'Crimson Text',serif;font-size:19px}
+body{margin:0;background:radial-gradient(ellipse at top,#1b3448,#08121d 65%,#050b12);color:var(--ink);font-family:Georgia,serif;min-height:100vh}
 button,input,select{font:inherit}
 button{cursor:pointer}
-.screen{display:none;min-height:100vh}
+.app{width:min(1050px,100%);margin:auto;padding:14px}
+.top{display:flex;justify-content:space-between;gap:10px;padding:12px 4px;color:var(--gold);font:700 .8rem Arial}
+.screen{display:none;animation:fade .25s}
 .screen.active{display:block}
-.hero{
- min-height:100vh;display:flex;align-items:center;justify-content:center;
- text-align:center;padding:25px 18px;
- background:linear-gradient(90deg,#0d0a08e8,#0d0a0870,#0d0a08e8),
- url('https://images.unsplash.com/photo-1579783902614-a3fb3927b6a5?auto=format&fit=crop&w=1800&q=85') center/cover
-}
-.hero-content{max-width:760px}
-.eyebrow{font-family:Cinzel,serif;color:var(--gold);letter-spacing:3px;font-size:12px;text-transform:uppercase}
-.logo{font-family:Cinzel,serif;font-size:clamp(43px,10vw,88px);letter-spacing:4px;color:var(--gold2);text-shadow:0 5px 25px #000;margin:12px 0}
-.subtitle{font-size:clamp(20px,4vw,27px);font-style:italic}
-.gold-line{height:1px;background:linear-gradient(90deg,transparent,var(--gold),transparent);margin:25px auto;max-width:420px}
-.btn{border:1px solid var(--gold);background:linear-gradient(135deg,#98703c,#634525);color:#fff1d2;padding:13px 22px;font-family:Cinzel,serif;font-size:13px;letter-spacing:1px;border-radius:3px;margin:5px;transition:.2s}
-.btn:hover{filter:brightness(1.25);transform:translateY(-2px)}
-.btn.secondary{background:#29221b}
-.btn:disabled{opacity:.4;cursor:not-allowed}
-input,select{width:100%;padding:12px;background:#15110e;color:var(--cream);border:1px solid #806744;margin:7px 0 15px}
-label{font-family:Cinzel,serif;color:var(--gold2);font-size:12px;letter-spacing:1px}
-.profile-box{max-width:440px;margin:25px auto;padding:25px;background:#16110eeF;border:1px solid #8e7045;text-align:left}
-.game-bg{
- min-height:100vh;
- background:linear-gradient(#0f0c09e8,#0f0c09f2),
- url('https://images.unsplash.com/photo-1577083552431-6e5fd01aa342?auto=format&fit=crop&w=1800&q=85') center/cover fixed
-}
-.topbar{display:flex;justify-content:space-between;align-items:center;gap:12px;padding:12px 18px;background:#0c0907f2;border-bottom:1px solid #725a37;position:sticky;top:0;z-index:5}
-.small-logo{font-family:Cinzel,serif;color:var(--gold);font-size:17px;letter-spacing:2px}
-.stats{display:flex;gap:14px;align-items:center;font-size:16px;flex-wrap:wrap}
-.heart{color:#e35e57;white-space:nowrap}
-main{max-width:1050px;margin:auto;padding:25px 17px 60px}
-.chapter-heading{text-align:center;margin:15px 0 25px}
-.chapter-heading h1{font-family:Cinzel,serif;color:var(--gold2);font-size:clamp(25px,5vw,39px);font-weight:600}
-.chapter-heading p{color:var(--muted);font-style:italic}
-.progress-wrap{height:6px;background:#40352a;margin:15px 0 25px}
-.progress{height:6px;background:var(--gold);width:0;transition:.4s}
-.scene-image{height:clamp(190px,34vw,340px);background-size:cover;background-position:center;border:1px solid #806744;position:relative;box-shadow:0 12px 35px #0008}
-.scene-image:after{content:"";position:absolute;inset:0;background:linear-gradient(0deg,#17110de8,transparent 65%)}
-.image-caption{position:absolute;bottom:15px;left:20px;z-index:1;font-family:Cinzel,serif;color:#f2dcae;font-size:13px;letter-spacing:2px}
-.story-card{background:linear-gradient(145deg,#281f17f7,#191410f7);border:1px solid #806744;padding:24px;margin:18px 0;box-shadow:0 10px 28px #0005}
-.character{display:flex;gap:15px;align-items:flex-start;border-bottom:1px solid #5b4932;padding-bottom:15px;margin-bottom:15px}
-.avatar{min-width:62px;height:62px;border-radius:50%;display:grid;place-items:center;background:radial-gradient(circle,#947246,#39291a);border:2px solid var(--gold);font-size:32px}
-.character-name{font-family:Cinzel,serif;color:var(--gold2);font-size:15px}
-.character-role{font-size:14px;color:var(--muted);font-style:italic}
-.dialogue{font-size:20px;line-height:1.55}
-.dialogue strong{color:var(--gold2)}
-.book-note{border-left:3px solid var(--gold);padding:10px 15px;color:#d9c9a9;background:#17120e;font-size:16px;margin-top:18px}
-.book-note b{color:var(--gold)}
-.question-title{font-family:Cinzel,serif;color:var(--gold2);font-size:18px;margin:0 0 15px}
-.answers{display:grid;grid-template-columns:1fr 1fr;gap:10px}
-.answer{padding:14px;text-align:left;background:#2c241c;border:1px solid #705638;color:var(--cream);border-radius:3px;transition:.2s}
-.answer:hover{background:#483621;border-color:var(--gold)}
-.answer.correct{background:#29442b;border-color:#86b17a}
-.answer.wrong{background:#542622;border-color:#bd6a5e}
-.answer:disabled{cursor:default}
-.feedback{min-height:30px;margin:14px 0;color:var(--gold2);font-size:18px}
-.section-label{color:var(--gold);font-family:Cinzel,serif;font-size:12px;letter-spacing:2px;text-transform:uppercase}
-.map-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:12px}
-.map-tile{background:linear-gradient(145deg,#30251a,#1a1510);border:1px solid #806744;padding:20px 10px;text-align:center;min-height:120px}
-.map-tile .symbol{font-size:32px}
-.map-tile h3{font-family:Cinzel,serif;font-size:13px;color:var(--gold2)}
-.map-tile p{font-size:14px;color:var(--muted);margin:5px}
-.locked{opacity:.35;filter:grayscale(1)}
-.modal{position:fixed;inset:0;background:#080605ef;z-index:20;display:none;align-items:center;justify-content:center;padding:18px}
-.modal.show{display:flex}
-.modal-card{width:min(600px,100%);max-height:90vh;overflow:auto;background:linear-gradient(145deg,#30251b,#17120e);border:2px solid var(--gold);padding:25px;text-align:center}
-.modal-card h2{font-family:Cinzel,serif;color:var(--gold2)}
-.dungeon-art{font-size:65px;margin:10px;filter:drop-shadow(0 0 12px #b84d36)}
-.dungeon-question{font-size:21px;margin:15px 0}
-.footer{text-align:center;color:#8f806b;font-size:13px;padding:25px}
-.end-card{text-align:center;padding:35px 20px}
-.end-card h2{font-family:Cinzel,serif;color:var(--gold2)}
-@media(max-width:620px){
- .topbar{align-items:flex-start;flex-direction:column}
- .stats{width:100%;justify-content:space-between}
- .answers{grid-template-columns:1fr}
- .map-grid{grid-template-columns:1fr 1fr}
- .story-card{padding:17px}
- .dialogue{font-size:18px}
-}
+@keyframes fade{from{opacity:0;transform:translateY(6px)}to{opacity:1}}
+.panel,.cover{background:linear-gradient(145deg,#172b3d,#091521);border:1px solid var(--line);border-radius:20px;padding:clamp(18px,4vw,36px);margin-bottom:16px;box-shadow:0 15px 40px #0006}
+.cover{min-height:calc(100svh - 90px);display:flex;flex-direction:column;justify-content:center;align-items:center;text-align:center;position:relative}
+.eyebrow,.kicker{color:var(--gold);font:700 .75rem Arial;letter-spacing:.16em;text-transform:uppercase}
+h1{font:900 clamp(2.8rem,11vw,6rem)/1 Arial;color:var(--gold);letter-spacing:-.06em;margin:24px 0}
+h2{font:800 clamp(1.7rem,5vw,2.7rem)/1.1 Arial;color:var(--gold);margin:10px 0 16px}
+h3{font:700 1.2rem Arial;color:var(--gold);margin:22px 0 8px}
+p,li{font-size:1.04rem;line-height:1.65;color:#e8e4da}
+.lead{font-size:1.15rem}
+.muted{color:var(--muted)}
+button{border:0;border-radius:10px;padding:13px 18px;font-weight:bold}
+.primary{background:var(--gold);color:#14202b}
+.secondary{background:#263b4e;color:white;border:1px solid var(--line)}
+button:disabled{opacity:.5;cursor:default}
+.actions{display:flex;flex-wrap:wrap;gap:10px;margin-top:20px}
+input,select{width:100%;padding:13px;background:#0b1722;color:white;border:1px solid var(--line);border-radius:9px}
+label{display:block;color:var(--gold);font:700 .82rem Arial;margin:12px 0 6px}
+.formrow,.grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:13px}
+.card{background:#ffffff08;border:1px solid var(--line);border-radius:13px;padding:15px;margin:10px 0}
+.card strong{color:var(--gold)}
+.tag{display:inline-block;border:1px solid var(--line);border-radius:30px;padding:6px 10px;color:var(--gold);font:700 .72rem Arial}
+.story{display:grid;grid-template-columns:90px 1fr;gap:14px;align-items:start;margin:18px 0}
+.portrait{background:#263b4e;border:1px solid var(--line);border-radius:13px;min-height:100px;display:grid;place-items:center;font-size:3rem}
+.timeline{display:grid;grid-template-columns:repeat(5,1fr);gap:6px;margin:18px 0}
+.step{font:700 .7rem Arial;text-align:center;padding:9px 3px;border:1px solid var(--line);border-radius:8px;color:var(--muted)}
+.step.current{background:var(--gold);color:#14202b}
+.step.done{border-color:var(--green);color:#9ed8bd}
+.status{display:flex;gap:12px;flex-wrap:wrap;margin:12px 0;color:var(--gold);font:700 .9rem Arial}
+.quizbox{background:#0b1824;border:1px solid var(--line);padding:17px;border-radius:14px;margin:15px 0}
+.question{font:700 1.12rem/1.5 Arial}
+.answers{display:grid;grid-template-columns:1fr 1fr;gap:9px}
+.choice{text-align:left;background:#1a3042;color:white;border:1px solid #526171;line-height:1.4}
+.choice.correct{background:#245b47;border-color:#70c49e}
+.choice.wrong{background:#642e2d;border-color:#d47b73}
+.feedback{padding:12px;background:#172b3d;border-radius:9px;margin-top:12px;line-height:1.5}
+.good{border-left:4px solid var(--green)}
+.bad{border-left:4px solid var(--red)}
+.progress{height:8px;background:#263746;border-radius:20px;overflow:hidden;margin:12px 0}
+.progress span{display:block;height:100%;background:var(--gold);width:0}
+.hidden{display:none!important}
+.modal{position:fixed;inset:0;background:#000c;display:grid;place-items:center;padding:18px;z-index:5}
+.modalbox{width:min(560px,100%);max-height:90vh;overflow:auto;background:#122333;border:1px solid var(--gold);border-radius:18px;padding:22px}
+footer{text-align:center;padding:22px;color:var(--gold);font:700 .8rem Arial}
+@media(max-width:620px){.grid,.formrow{grid-template-columns:1fr}.answers{grid-template-columns:1fr}.timeline{gap:3px}.step{font-size:.58rem}.story{grid-template-columns:68px 1fr}.portrait{font-size:2.2rem}.app{padding:9px}}
 </style>
 </head>
-
 <body>
-<div id="app">
+<div class="app">
+<div class="top"><span>DEHISTORIASYGUERRAS · CRONONAUTA</span><span id="topStatus">Aventura histórica</span></div>
 
 <section id="welcome" class="screen active">
- <div class="hero"><div class="hero-content">
-  <div class="eyebrow">Una aventura de historia • Siglos XVIII y XIX</div>
-  <div class="logo">CRONONAUTA</div>
-  <div class="subtitle">El pasado no está tan lejos como crees.</div>
-  <div class="gold-line"></div>
-  <p>Un viaje a través de los siglos. Un mundo de intrigas, revoluciones, privilegios y personajes que cambiarán tu forma de mirar la historia.</p>
-  <p><em>Una experiencia educativa de DeHistoriasyGuerras.</em></p>
-  <button class="btn" onclick="showScreen('profile')">Comenzar la aventura</button>
-  <div class="footer">Creado por DeHistoriasyGuerras</div>
- </div></div>
-</section>
-
-<section id="profile" class="screen">
- <div class="hero"><div class="hero-content">
-  <div class="eyebrow">Registro de viajero temporal</div>
-  <h1 class="logo" style="font-size:42px">Tu identidad</h1>
-  <p>Antes de cruzar el umbral del tiempo, necesitamos saber quién eres.</p>
-  <div class="profile-box">
-   <label for="playerName">NOMBRE Y APELLIDOS</label>
-   <input id="playerName" placeholder="Ej. Alex García">
-   <label for="playerGender">IDENTIDAD DEL PERSONAJE</label>
-   <select id="playerGender">
-    <option value="viajero">Viajero</option>
-    <option value="viajera">Viajera</option>
-    <option value="viajere">Viajere</option>
-   </select>
-   <label for="playerClothes">VESTIMENTA</label>
-   <select id="playerClothes">
-    <option>Ropa moderna</option><option>Chaqueta de cuero</option>
-    <option>Estilo aventurero</option><option>Ropa elegante</option>
-   </select>
-   <button class="btn" onclick="saveProfile()">Confirmar identidad</button>
-   <button class="btn secondary" onclick="showScreen('welcome')">Volver</button>
-  </div>
- </div></div>
-</section>
-
-<section id="prologue" class="screen game-bg">
- <div class="topbar"><div class="small-logo">CRONONAUTA</div><div class="stats"><span id="profileTop"></span><span id="livesTop" class="heart">♥ ♥ ♥</span></div></div>
- <main>
-  <div class="chapter-heading"><div class="eyebrow">Prólogo • La anomalía</div><h1>Un vuelo hacia lo desconocido</h1><p>Madrid, siglo XXI. Un viaje que no estaba en los planes.</p></div>
-  <div class="scene-image" style="background-image:url('https://images.unsplash.com/photo-1436491865332-7a61a109cc05?auto=format&fit=crop&w=1600&q=85')"><div class="image-caption">A BORDO DEL VUELO 1789</div></div>
-  <div class="story-card">
-   <div class="character"><div class="avatar">✈️</div><div><div class="character-name">La voz del comandante</div><div class="character-role">Vuelo comercial • Siglo XXI</div></div></div>
-   <div class="dialogue">
-    El avión atraviesa una tormenta. Las luces parpadean. Una vibración recorre el fuselaje y, de pronto, las pantallas se apagan.
-    <p><strong>Comandante:</strong> «Señoras y señores, estamos experimentando unas turbulencias... bastante poco habituales».</p>
-    <p>Una luz dorada inunda la cabina. Cuando vuelves a abrir los ojos, el avión ha desaparecido. Estás en un camino embarrado, rodeado de carros, campesinos y campos interminables.</p>
-    <p><strong>Desconocido:</strong> «¡Eh, tú! ¿De qué reino vienes vestido así? ¡Pareces salido de una caja de magia!».</p>
-   </div>
-  </div>
-  <div class="story-card">
-   <p>Un hombre con sombrero de ala ancha se acerca. Se llama Mateo, es un campesino y parece tan desconcertado como tú.</p>
-   <p><strong>Mateo:</strong> «Bienvenido al siglo XVIII, forastero. Y procura no hablar demasiado de tus máquinas voladoras. Aquí bastante tenemos con que no se nos hiele la cosecha».</p>
-   <button class="btn" onclick="showScreen('map')">Entrar en el Antiguo Régimen →</button>
-  </div>
- </main>
-</section>
-
-<section id="map" class="screen game-bg">
- <div class="topbar"><div class="small-logo">CRONONAUTA</div><div class="stats"><span id="mapName"></span><span id="mapLives" class="heart"></span></div></div>
- <main>
-  <div class="chapter-heading"><div class="eyebrow">Tu diario de viaje</div><h1>Europa en el Antiguo Régimen</h1><p>Explora cada etapa. El conocimiento será tu mejor defensa.</p></div>
-  <div class="story-card">
-   <p><strong>Mateo:</strong> «Si quieres entender este mundo, tendrás que conocer cómo vive su gente. Aquí nada es tan sencillo como parece».</p>
-   <p>Tu viaje comienza en el campo y te llevará por talleres, mercados, palacios y edificios religiosos. Ahora también conocerás los salones y las ideas de la Ilustración.</p>
-  </div>
-  <div class="section-label">Tu recorrido histórico</div>
-  <div class="map-grid" id="mapGrid"></div>
-  <div class="story-card"><p id="mapMessage"></p><button class="btn" id="continueBtn" onclick="startPart()">Continuar aventura →</button></div>
- </main>
- <div class="footer">Creado por DeHistoriasyGuerras</div>
-</section>
-
-<section id="game" class="screen game-bg">
- <div class="topbar"><div class="small-logo">CRONONAUTA</div><div class="stats"><span id="gameName"></span><span id="gameLives" class="heart"></span><span id="mistakesTop">Errores: 0/3</span></div></div>
- <main>
-  <div class="chapter-heading"><div class="eyebrow" id="partEyebrow"></div><h1 id="partTitle"></h1><p id="sceneCounter"></p></div>
-  <div class="progress-wrap"><div class="progress" id="progressBar"></div></div>
-  <div class="scene-image" id="sceneImage"><div class="image-caption" id="sceneCaption"></div></div>
-  <div class="story-card">
-   <div class="section-label">Encuentro histórico</div>
-   <div class="character"><div class="avatar" id="speakerAvatar"></div><div><div class="character-name" id="speakerName"></div><div class="character-role" id="speakerRole"></div></div></div>
-   <div class="dialogue" id="dialogueText"></div>
-   <div class="book-note" id="bookNote"></div>
-   <div id="extraDialogue"></div>
-  </div>
-  <div class="story-card">
-   <div class="section-label" id="challengeLabel">Pon a prueba tu conocimiento</div>
-   <div class="question-title" id="questionText"></div>
-   <div class="answers" id="answerList"></div>
-   <div class="feedback" id="feedback"></div>
-   <button class="btn" id="nextButton" style="display:none" onclick="nextScene()">Continuar →</button>
-  </div>
-  <div style="text-align:center"><button class="btn secondary" onclick="showScreen('map')">Volver al mapa</button></div>
- </main>
-</section>
-
-<section id="ending" class="screen game-bg">
- <div class="topbar"><div class="small-logo">CRONONAUTA</div><div class="stats"><span id="endingName"></span><span id="endingLives" class="heart"></span></div></div>
- <main>
-  <div class="scene-image" style="background-image:url('https://images.unsplash.com/photo-1579783901586-d88db74b4fe4?auto=format&fit=crop&w=1600&q=85')"><div class="image-caption">EL VIAJE CONTINÚA</div></div>
-  <div class="story-card end-card">
-   <div class="eyebrow">Fin del Tema 1</div>
-   <h2>Has recorrido el mundo del Antiguo Régimen</h2>
-   <p>Has conocido la población y el campo, la producción artesanal y el comercio, la sociedad estamental, el absolutismo y las ideas ilustradas que cuestionaron el orden tradicional.</p>
-   <p><strong>Mateo:</strong> «¡Has llegado muy lejos! Pero las ideas no se quedan encerradas en los salones. Pronto cambiarán la economía, la sociedad y la política».</p>
-   <p>Tu siguiente destino será la Revolución industrial.</p>
-   <button class="btn" onclick="showScreen('map')">Volver al mapa</button>
-  </div>
- </main>
- <div class="footer">Creado por DeHistoriasyGuerras</div>
-</section>
-
-<div class="modal" id="dungeonModal">
- <div class="modal-card">
-  <div class="eyebrow">Prueba de supervivencia</div><div class="dungeon-art">⛓️ 🗝️</div>
-  <h2>La mazmorra del olvido</h2>
-  <p>El guardia te ha encerrado. Para escapar tendrás que demostrar que recuerdas lo aprendido.</p>
-  <p id="dungeonProgress">Pregunta 1 de 3</p><div class="gold-line"></div>
-  <div class="dungeon-question" id="dungeonQuestion"></div>
-  <div class="answers" id="dungeonAnswers"></div>
-  <div class="feedback" id="dungeonFeedback"></div>
-  <p style="font-size:15px;color:#c9b894">Si fallas, la prueba vuelve a empezar. No perderás otra vida por los errores dentro de la mazmorra.</p>
+ <div class="cover">
+  <div class="eyebrow">Una aventura a través del tiempo</div>
+  <h1>CRONONAUTA</h1>
+  <p class="lead">Viaja por la Historia. Descubre sus secretos. Cambia el curso de la anomalía temporal.</p>
+  <div class="card">Juego educativo · 1.º de Bachillerato</div>
+  <button class="primary" onclick="show('profile')">Comenzar la aventura</button>
+  <p class="muted">Creado por DeHistoriasyGuerras</p>
  </div>
-</div>
+</section>
 
+<section id="profile" class="screen"><div class="panel">
+ <div class="kicker">Antes de cruzar el tiempo</div><h2>Identidad del crononauta</h2>
+ <div class="formrow">
+  <div><label>Nombre</label><input id="first" maxlength="24" placeholder="Tu nombre"></div>
+  <div><label>Apellido</label><input id="last" maxlength="28" placeholder="Tu apellido"></div>
+ </div>
+ <div class="formrow">
+  <div><label>Personaje</label><select id="avatar"><option>🧑‍🚀</option><option>👩‍🚀</option><option>🧑</option><option>👩</option></select></div>
+  <div><label>Vestimenta</label><select id="outfit"><option>Chaqueta de viaje temporal</option><option>Ropa discreta del siglo XVIII</option><option>Uniforme de exploración</option></select></div>
+ </div>
+ <button class="primary" onclick="saveProfile()">Entrar en la anomalía</button>
+</div></section>
+
+<section id="prologue" class="screen"><div class="panel">
+ <div class="kicker">Prólogo · La anomalía</div><h2>Un vuelo fuera del tiempo</h2>
+ <div class="story"><div class="portrait" id="introAvatar">🧑‍🚀</div><div>
+ <p class="lead" id="introName"></p>
+ <p>En pleno vuelo del siglo XXI, las luces del avión parpadean. Una vibración recorre el fuselaje. Afuera, las nubes se abren como una grieta luminosa.</p>
+ <p>El avión realiza un aterrizaje imposible. No hay aeropuerto ni asfalto: solo caminos de tierra, campos y una aldea europea del siglo XVIII.</p>
+ <p>Una voz surge del dispositivo temporal: «La historia se ha fragmentado. Para regresar tendrás que reconstruir sus etapas».</p>
+ </div></div>
+ <button class="primary" onclick="show('map');renderMap()">Seguir las huellas</button>
+</div></section>
+
+<section id="map" class="screen"><div class="panel">
+ <div class="kicker">Archivo de campaña · Bloque I</div><h2>El viaje por el Antiguo Régimen</h2>
+ <p>Completa las cinco partes del primer tema. Cada etapa te llevará a nuevos lugares y personajes históricos.</p>
+ <div class="status" id="status"></div>
+ <div class="timeline" id="timeline"></div>
+ <div id="mapParts"></div>
+ <p class="muted">Siguiente capítulo del libro: La Revolución industrial. Se incorporará cuando terminemos este tema.</p>
+ <button class="secondary" onclick="show('prologue')">Volver al prólogo</button>
+</div></section>
+
+<section id="game" class="screen"><div class="panel">
+ <div class="kicker" id="partKicker"></div><h2 id="partTitle"></h2>
+ <div class="status" id="gameStatus"></div>
+ <div class="progress"><span id="sceneProgress"></span></div>
+ <div id="sceneContent"></div>
+ <div id="sceneActions" class="actions"></div>
+</div></section>
+
+<section id="ending" class="screen"><div class="panel">
+ <div class="kicker">Fin del Tema 1 · El Antiguo Régimen</div>
+ <h2>La razón comienza a cambiar Europa</h2>
+ <p class="lead">Has completado las cinco partes del primer tema. Has recorrido la sociedad, la economía, los privilegios, las monarquías y las ideas ilustradas.</p>
+ <div class="card"><strong>Tu siguiente destino:</strong><p>La Revolución industrial y las transformaciones económicas y sociales del siglo XIX.</p></div>
+ <button class="primary" onclick="show('map');renderMap()">Volver al mapa</button>
+</div></section>
+
+<div id="modal" class="modal hidden"><div class="modalbox">
+ <div class="kicker" id="modalKicker">Desafío</div><h2 id="modalTitle"></h2>
+ <div id="modalBody"></div>
+ <div class="actions" id="modalActions"></div>
+</div></div>
+<footer>Creado por DeHistoriasyGuerras</footer>
 </div>
 
 <script>
 const $=id=>document.getElementById(id);
-
-let player={name:"Viajero",gender:"viajero",clothes:"Ropa moderna"};
-let state={lives:3,mistakes:0,currentPart:0,currentScene:0,completed:[],inDungeon:false};
-let activeQuestion=null,dungeonPool=[],dungeonCorrect=0,answered=false;
+let player={name:"Crononauta",avatar:"🧑‍🚀",outfit:""};
+let state={part:0,scene:0,completed:[],lives:3,errors:0,checkpoint:0};
+let dungeon={index:0,streak:0,questions:[]};
 
 const parts=[
-{
- title:"Parte I · Población y campo",
- subtitle:"La vida en el mundo rural",
- scenes:[
- {
-  title:"Un mundo de campesinos",caption:"EL CAMPO EUROPEO",
-  image:"https://images.unsplash.com/photo-1500382017468-9049fed747ef?auto=format&fit=crop&w=1600&q=85",
-  avatar:"🌾",speaker:"Mateo",role:"Campesino de una aldea",
-  dialogue:"«Mira a tu alrededor. Campos hasta donde alcanza la vista, herramientas sencillas y familias enteras trabajando la tierra. Aquí la vida depende de la cosecha. Si el tiempo se tuerce, todos lo notamos».",
-  extra:"Mateo señala una pequeña aldea. Las casas son humildes y los caminos, difíciles. La mayoría de la población vive en el campo.",
-  note:"La economía del Antiguo Régimen era fundamentalmente agraria y la mayor parte de la población vivía en el medio rural.",
-  q:"¿Cuál era la actividad económica predominante en el Antiguo Régimen?",
-  a:["La agricultura","La informática","La industria automovilística","El turismo"],correct:0,
-  explanation:"La agricultura era la actividad predominante y ocupaba a gran parte de la población."
- },
- {
-  title:"Una población vulnerable",caption:"LA VIDA COTIDIANA",
-  image:"https://images.unsplash.com/photo-1473448912268-2022ce9509d8?auto=format&fit=crop&w=1600&q=85",
-  avatar:"🧓",speaker:"Isabel",role:"Habitante de la aldea",
-  dialogue:"«En mi familia hemos tenido muchos hijos, pero no todos llegan a adultos. Las enfermedades, las malas cosechas y las epidemias pueden cambiarlo todo. Vivimos pendientes del cielo y de la próxima cosecha».",
-  extra:"Las sociedades preindustriales sufrían una elevada mortalidad y estaban muy expuestas a las crisis de subsistencia.",
-  note:"El régimen demográfico antiguo se caracterizaba por una natalidad y una mortalidad elevadas, con un crecimiento natural reducido e irregular.",
-  q:"¿Qué característica definía al régimen demográfico antiguo?",
-  a:["Mortalidad muy baja","Natalidad y mortalidad elevadas","Crecimiento constante y muy rápido","Ausencia de epidemias"],correct:1,
-  explanation:"La elevada mortalidad contrarrestaba la alta natalidad y hacía que el crecimiento de la población fuera reducido."
- },
- {
-  title:"La tierra y sus propietarios",caption:"EL SEÑORÍO",
-  image:"https://images.unsplash.com/photo-1500530855697-b586d89ba3ee?auto=format&fit=crop&w=1600&q=85",
-  avatar:"🏰",speaker:"Don Álvaro",role:"Administrador de una propiedad señorial",
-  dialogue:"«Estas tierras pertenecen al señor. Los campesinos las trabajan y deben cumplir determinadas obligaciones. No confundas trabajar una tierra con ser su propietario, joven. ¡La diferencia puede costarte una discusión bastante desagradable!».",
-  extra:"Mateo te explica que el régimen señorial condicionaba la vida de muchos campesinos mediante rentas y obligaciones.",
-  note:"El régimen señorial suponía el dominio de los señores sobre tierras y personas, con derechos y rentas que afectaban a los campesinos.",
-  q:"¿Qué describe mejor el régimen señorial?",
-  a:["La propiedad igualitaria de toda la tierra","La desaparición de los señores","El dominio señorial y las obligaciones campesinas","La libertad de todos los campesinos para no pagar rentas"],correct:2,
-  explanation:"El régimen señorial establecía derechos y obligaciones que favorecían a los señores y condicionaban a los campesinos."
- },
- {
-  title:"Las cargas del campesinado",caption:"RENTAS E IMPUESTOS",
-  image:"https://images.unsplash.com/photo-1499529112087-3cb3b73cec95?auto=format&fit=crop&w=1600&q=85",
-  avatar:"🧺",speaker:"Mateo",role:"Campesino",
-  dialogue:"«Entre rentas, impuestos y pagos a la Iglesia, a veces parece que trabajamos para todos menos para nosotros. ¡Si las monedas crecieran en los árboles, sería otro cantar!».",
-  extra:"El campesinado soportaba diferentes cargas económicas. Entre ellas podía encontrarse el diezmo, una contribución destinada a la Iglesia.",
-  note:"La población campesina soportaba rentas y cargas señoriales, además de obligaciones fiscales y eclesiásticas.",
-  q:"¿Qué era el diezmo?",
-  a:["Un impuesto destinado a la Iglesia","Un título nobiliario","Una herramienta agrícola","Un tipo de moneda"],correct:0,
-  explanation:"El diezmo era una contribución vinculada a la Iglesia."
- }
- ]
-},
-{
- title:"Parte II · Industria artesanal y comercio",
- subtitle:"Talleres, manufacturas y mercados",
- scenes:[
- {
-  title:"El taller del maestro",caption:"LA PRODUCCIÓN ARTESANAL",
-  image:"https://images.unsplash.com/photo-1455390582262-044cdead277a?auto=format&fit=crop&w=1600&q=85",
-  avatar:"🔨",speaker:"Tomás",role:"Maestro artesano",
-  dialogue:"«¡Cuidado con esa pieza! Llevo semanas trabajando en ella. Aquí cada objeto pasa por las manos de alguien que conoce su oficio. No tenemos máquinas modernas: tenemos herramientas, experiencia y mucha paciencia».",
-  extra:"En la ciudad, los gremios agrupaban a artesanos de un mismo oficio y regulaban aspectos de la producción y del trabajo.",
-  note:"El sistema gremial seguía presente en la producción artesanal del Antiguo Régimen.",
-  q:"¿Qué era un gremio?",
-  a:["Una asociación de artesanos de un mismo oficio","Un ejército privado","Un impuesto agrícola","Una compañía de navegación"],correct:0,
-  explanation:"Los gremios reunían a artesanos de un mismo oficio y regulaban distintos aspectos de su actividad."
- },
- {
-  title:"El trabajo a domicilio",caption:"EL SISTEMA DOMÉSTICO",
-  image:"https://images.unsplash.com/photo-1452860606245-08befc0ff44b?auto=format&fit=crop&w=1600&q=85",
-  avatar:"🧵",speaker:"Beatriz",role:"Trabajadora textil",
-  dialogue:"«Un comerciante nos trae la lana y nos encarga que la transformemos en hilo o tejido. Trabajamos en casa, con nuestra familia. Después viene a recoger el producto. ¡Y más le vale pagarnos a tiempo!».",
-  extra:"Este sistema permitía a los comerciantes organizar parte de la producción fuera de los talleres gremiales y de las ciudades.",
-  note:"En el sistema doméstico, el comerciante entregaba materias primas a familias campesinas y recogía después los productos elaborados.",
-  q:"¿En qué consistía el sistema doméstico?",
-  a:["En fabricar productos exclusivamente en grandes fábricas modernas","En entregar materias primas a familias para que elaborasen productos en casa","En prohibir el comercio rural","En producir únicamente para la nobleza"],correct:1,
-  explanation:"El comerciante proporcionaba la materia prima y las familias realizaban el trabajo en sus hogares."
- },
- {
-  title:"Las manufacturas reales",caption:"LAS MANUFACTURAS",
-  image:"https://images.unsplash.com/photo-1452860606245-08befc0ff44b?auto=format&fit=crop&w=1600&q=85",
-  avatar:"👑",speaker:"Marqués de Valcourt",role:"Funcionario de la Corona",
-  dialogue:"«Su Majestad ha patrocinado este establecimiento para impulsar la producción de determinados artículos. No confundáis estas manufacturas con las fábricas industriales que quizá algún día aparezcan en el futuro».",
-  extra:"Las manufacturas reales eran establecimientos impulsados o protegidos por el Estado. Reunían trabajadores y buscaban aumentar la producción de determinados bienes.",
-  note:"Las manufacturas reales eran centros de producción patrocinados por el Estado; todavía no eran las fábricas industriales modernas.",
-  q:"¿Quién patrocinaba las manufacturas reales?",
-  a:["Los sindicatos modernos","El Estado","Los campesinos individualmente","Las universidades"],correct:1,
-  explanation:"Las manufacturas reales estaban patrocinadas por el Estado y buscaban impulsar determinadas producciones."
- },
- {
-  title:"El bullicio del mercado",caption:"EL COMERCIO",
-  image:"https://images.unsplash.com/photo-1517248135467-4c7edcad34c4?auto=format&fit=crop&w=1600&q=85",
-  avatar:"🪙",speaker:"Leonor",role:"Comerciante",
-  dialogue:"«¡Paños, especias, herramientas! ¡Acérquense! Los mercados y las ferias reúnen a compradores y vendedores. Y si tienes mercancías que vienen de lejos, quizá puedas hacer un buen negocio. Aunque cuidado con los impuestos y los privilegios comerciales».",
-  extra:"El comercio internacional creció ligado a la expansión colonial. También existían monopolios y compañías privilegiadas. En el interior, ferias y mercados periódicos facilitaban los intercambios.",
-  note:"El comercio internacional se relacionaba con la expansión colonial y las compañías privilegiadas; el comercio interior se desarrollaba en ferias y mercados.",
-  q:"¿Qué papel tenían las ferias y los mercados periódicos?",
-  a:["Facilitar el comercio interior","Sustituir a todos los talleres","Impedir la circulación de mercancías","Eliminar el comercio internacional"],correct:0,
-  explanation:"Las ferias y los mercados periódicos eran espacios importantes para los intercambios comerciales dentro de los territorios."
- }
- ]
-},
-{
- title:"Parte III · La sociedad estamental",
- subtitle:"Privilegios, desigualdad y grupos sociales",
- scenes:[
- {
-  title:"La puerta del palacio",caption:"EL MUNDO DE LOS PRIVILEGIADOS",
-  image:"https://images.unsplash.com/photo-1600210492486-724fe5c67fb0?auto=format&fit=crop&w=1600&q=85",
-  avatar:"🎩",speaker:"Conde de Montreuil",role:"Noble de antigua familia",
-  dialogue:"«¡Alto ahí! Este salón está reservado a personas de cierta posición. Mi familia lleva generaciones sirviendo a la Corona. Tenemos tierras, influencia y privilegios. No es arrogancia, querido... es tradición. Una tradición muy cómoda, por cierto».",
-  extra:"El conde te invita a observar el salón. Hay retratos familiares, tapices y criados. Desde allí, la nobleza disfruta de una posición privilegiada dentro de la sociedad.",
-  note:"La sociedad del Antiguo Régimen era estamental. La nobleza y el clero formaban los grupos privilegiados.",
-  q:"¿Qué grupos formaban los estamentos privilegiados?",
-  a:["Nobleza y clero","Campesinos y artesanos","Burguesía y campesinado","Todos los habitantes por igual"],correct:0,
-  explanation:"La nobleza y el clero eran los estamentos privilegiados de la sociedad del Antiguo Régimen."
- },
- {
-  title:"La biblioteca del obispado",caption:"EL CLERO",
-  image:"https://images.unsplash.com/photo-1507842217343-583bb7270b66?auto=format&fit=crop&w=1600&q=85",
-  avatar:"⛪",speaker:"Padre Esteban",role:"Clérigo y estudioso",
-  dialogue:"«La Iglesia ocupa un lugar central en la vida de estas gentes. El clero tiene una gran influencia espiritual y social. Y sí, también disfruta de privilegios. No pongas esa cara, muchacho: ¡no todos los días viene alguien del futuro a preguntarme por mis impuestos!».",
-  extra:"El clero constituía uno de los estamentos privilegiados. La Iglesia tenía una presencia destacada en la sociedad y en la cultura.",
-  note:"El clero, junto con la nobleza, pertenecía a los estamentos privilegiados.",
-  q:"¿Cuál de estas afirmaciones es correcta?",
-  a:["El clero pertenecía al tercer estado","El clero era un estamento privilegiado","El clero no tenía presencia social","Todos los miembros del clero eran campesinos"],correct:1,
-  explanation:"El clero formaba parte de los estamentos privilegiados, junto con la nobleza."
- },
- {
-  title:"La plaza de los comerciantes",caption:"LA BURGUESÍA Y LOS ARTESANOS",
-  image:"https://images.unsplash.com/photo-1514933651103-005eec06c04b?auto=format&fit=crop&w=1600&q=85",
-  avatar:"🧾",speaker:"Clara de Villeneuve",role:"Comerciante burguesa",
-  dialogue:"«Mi negocio da trabajo a varias personas y comerciamos con mercancías de distintos lugares. Tengo dinero, contactos y educación, pero eso no significa que tenga los mismos privilegios que un noble. ¡A veces una bolsa llena no abre todas las puertas!».",
-  extra:"La burguesía formaba parte del tercer estado. Dentro de este grupo había comerciantes, profesionales y personas con recursos económicos. También había artesanos y otros trabajadores urbanos.",
-  note:"El tercer estado era heterogéneo e incluía a la burguesía, los artesanos y otros grupos sociales.",
-  q:"¿Quiénes formaban parte del tercer estado?",
-  a:["Únicamente la nobleza","Nobleza y clero","Burgueses, artesanos y campesinos, entre otros","Exclusivamente los altos cargos religiosos"],correct:2,
-  explanation:"El tercer estado reunía grupos muy diferentes, como burgueses, artesanos y campesinos."
- },
- {
-  title:"La vida de los campesinos",caption:"EL TERCER ESTADO",
-  image:"https://images.unsplash.com/photo-1500382017468-9049fed747ef?auto=format&fit=crop&w=1600&q=85",
-  avatar:"🌾",speaker:"Mateo",role:"Campesino de la aldea",
-  dialogue:"«¿Ves ese campo? Lo trabajamos nosotros. Pero no todos tenemos las mismas oportunidades. Algunos poseen tierras; otros dependen de las propiedades de los señores. Y cuando llegan los pagos, nadie pregunta si la cosecha ha sido buena».",
-  extra:"El campesinado constituía una parte muy importante del tercer estado. Sus condiciones de vida variaban, pero muchos campesinos soportaban rentas, cargas y obligaciones.",
-  note:"El tercer estado era socialmente diverso y carecía de los privilegios propios de la nobleza y el clero.",
-  q:"¿Qué característica compartían, en términos generales, los miembros del tercer estado frente a los privilegiados?",
-  a:["Tenían los mismos privilegios que la nobleza","No disfrutaban de los privilegios estamentales de la nobleza y el clero","Todos eran propietarios de grandes tierras","Todos pertenecían al clero"],correct:1,
-  explanation:"El tercer estado no disfrutaba de los privilegios propios de la nobleza y el clero, aunque incluía grupos muy distintos."
- },
- {
-  title:"El guardia de los privilegios",caption:"UNA SOCIEDAD DESIGUAL",
-  image:"https://images.unsplash.com/photo-1518709268805-4e9042af9f23?auto=format&fit=crop&w=1600&q=85",
-  avatar:"🛡️",speaker:"Guardia real",role:"Vigilante de la entrada del palacio",
-  dialogue:"«¡Un momento! ¿Pretendes entrar en el salón del consejo? Dime primero: ¿tu nacimiento te concede privilegios? ¿Perteneces a un estamento privilegiado? Aquí las leyes y las cargas no afectan a todos de la misma manera».",
-  extra:"La sociedad estamental se caracterizaba por la desigualdad jurídica y fiscal. La posición social estaba muy condicionada por el nacimiento y la movilidad entre grupos era limitada.",
-  note:"Existía desigualdad jurídica y fiscal entre los estamentos y el ascenso social estaba limitado.",
-  q:"¿Qué significa que la sociedad estamental presentaba desigualdad jurídica y fiscal?",
-  a:["Que todos tenían idénticos derechos e impuestos","Que los derechos y las cargas variaban según el estamento","Que no existían leyes","Que los campesinos tenían más privilegios que los nobles"],correct:1,
-  explanation:"La posición estamental condicionaba los derechos y las obligaciones fiscales. No todos los grupos estaban sometidos a las mismas condiciones."
- }
- ]
-},
-{
- title:"Parte IV · Absolutismo y monarquía",
- subtitle:"El poder de los reyes y sus límites",
- scenes:[
- {
-  title:"La corte del Rey Sol",caption:"LA MONARQUÍA ABSOLUTA",
-  image:"https://images.unsplash.com/photo-1590490360182-c33d57733427?auto=format&fit=crop&w=1600&q=85",
-  avatar:"👑",speaker:"Marqués de Valcourt",role:"Consejero de la corte francesa",
-  dialogue:"«¡Bienvenido a Versalles! Aquí todo gira en torno a Su Majestad. El rey dirige el Estado, gobierna y manda sobre sus ejércitos. ¿Quién podría estar por encima de él? En Francia, el ejemplo de Luis XIV ha marcado el camino de las monarquías absolutas».",
-  extra:"El marqués te muestra los retratos del monarca. Explica que la monarquía fue la forma de gobierno dominante en Europa desde el siglo XVI hasta finales del XVIII. Desde mediados del siglo XVII se extendió el modelo absolutista, que atribuía al rey todos los poderes del Estado.",
-  note:"La monarquía absoluta sostenía que el rey concentraba todos los poderes del Estado y no debía estar sometido a limitaciones políticas.",
-  q:"¿Qué defendía la teoría de la monarquía absoluta?",
-  a:["Que el poder debía repartirse entre todos los ciudadanos","Que el rey concentraba todos los poderes del Estado","Que los parlamentos elegían siempre al monarca","Que la Iglesia gobernaba todos los territorios"],correct:1,
-  explanation:"La teoría absolutista atribuía al monarca la concentración de todos los poderes del Estado."
- },
- {
-  title:"El poder no es ilimitado",caption:"LOS LÍMITES DEL ABSOLUTISMO",
-  image:"https://images.unsplash.com/photo-1566127992631-137a642a90f4?auto=format&fit=crop&w=1600&q=85",
-  avatar:"📜",speaker:"Étienne",role:"Jurista de la administración real",
-  dialogue:"«La teoría es una cosa y gobernar un reino es otra. Su Majestad puede dictar órdenes, pero ¿cómo hará que se cumplan en cada aldea, señorío y provincia? Los poderes locales, los grandes señores y las asambleas pueden oponer resistencia. ¡Un decreto no se convierte en realidad por llevar un sello real!».",
-  extra:"Los reyes tenían dificultades para controlar territorios extensos. La falta de funcionarios suficientes y cualificados limitaba la eficacia del gobierno. Además, los poderes locales y las asambleas representativas podían frenar determinadas decisiones. Estas asambleas no eran democráticas: representaban a los grupos poderosos, como nobleza, clero y alta burguesía.",
-  note:"El poder absoluto tenía límites prácticos: resistencia de poderes locales, dificultades administrativas y necesidad de contar con la aprobación de ciertas asambleas para leyes e impuestos.",
-  q:"¿Cuál era uno de los límites prácticos del poder de los monarcas absolutos?",
-  a:["La inexistencia de ejércitos","La resistencia de poderes locales y la dificultad de controlar territorios extensos","La elección democrática de todos los funcionarios","La desaparición de la nobleza"],correct:1,
-  explanation:"La resistencia de poderes locales, las limitaciones administrativas y la influencia de las asambleas reducían la capacidad real de los monarcas."
- },
- {
-  title:"Gobernar un reino enorme",caption:"LA PRÁCTICA DEL GOBIERNO",
-  image:"https://images.unsplash.com/photo-1511818966892-d7d671e672a2?auto=format&fit=crop&w=1600&q=85",
-  avatar:"🗺️",speaker:"Don Álvaro",role:"Funcionario de la Corona",
-  dialogue:"«Un rey no puede estar en todas partes al mismo tiempo. Por eso se nombran intendentes, gobernadores y otros funcionarios. Pero no creas que todo es tan sencillo: muchos señores conservan sus derechos, los gremios mantienen sus normas y hay cargos que se compran o pasan de padres a hijos».",
-  extra:"Las monarquías ampliaron su control territorial creando funcionarios para actuar en las localidades. En Francia destacaron los intendentes; en las ciudades españolas, alcaldes y regidores; y en las provincias, gobernadores. A cambio de cooperación, los monarcas mantuvieron parte de la autonomía de los poderes tradicionales. La nobleza y el clero conservaron privilegios fiscales, por lo que buena parte de la carga recaía sobre el pueblo llano. La justicia también seguía dispersa: los señores jurisdiccionales podían administrarla en sus dominios.",
-  note:"La práctica del absolutismo combinaba la ampliación del control real con acuerdos y concesiones a nobles, autoridades locales, gremios, Iglesia y otros poderes.",
-  q:"¿Qué función cumplían los intendentes y otros funcionarios reales?",
-  a:["Sustituir al rey como soberanos independientes","Extender el control de la monarquía sobre el territorio y la administración","Eliminar todos los impuestos","Representar exclusivamente a los campesinos"],correct:1,
-  explanation:"Los nuevos funcionarios ayudaban a la Corona a reforzar su presencia y su control administrativo en las distintas partes del reino."
- },
- {
-  title:"El rey reformador",caption:"EL DESPOTISMO ILUSTRADO",
-  image:"https://images.unsplash.com/photo-1577083552431-6e5fd01aa342?auto=format&fit=crop&w=1600&q=85",
-  avatar:"🕯️",speaker:"Conde de Montreuil",role:"Consejero de un monarca reformista",
-  dialogue:"«Los tiempos cambian. Algunos monarcas desean mejorar la economía, impulsar la educación, apoyar la ciencia y hacer más eficaz la administración. Pero no confundáis las reformas con una revolución: el rey seguirá gobernando y los fundamentos de la sociedad permanecerán».",
-  extra:"Durante el siglo XVIII, numerosos monarcas impulsaron reformas inspiradas en la Ilustración. Estas medidas reforzaron el Estado, centralizaron la administración, profesionalizaron el ejército y favorecieron la economía, la ciencia y la educación. Sin embargo, no transformaron las bases del Antiguo Régimen: se mantuvieron la sociedad estamental y el régimen señorial.",
-  note:"El despotismo ilustrado impulsó reformas desde la monarquía, pero sin modificar las bases sociales y políticas del Antiguo Régimen.",
-  q:"¿Qué afirmación describe mejor el despotismo ilustrado?",
-  a:["El monarca renunciaba al poder y establecía una democracia","Se impulsaban reformas, pero se mantenían la sociedad estamental y el régimen señorial","Se abolían todos los privilegios de inmediato","Se eliminaba la administración del Estado"],correct:1,
-  explanation:"Los monarcas ilustrados promovieron reformas para mejorar el Estado y la economía, pero no alteraron las bases del Antiguo Régimen."
- },
- {
-  title:"La sala del Parlamento",caption:"LOS REGÍMENES PARLAMENTARIOS",
-  image:"https://images.unsplash.com/photo-1529107386315-e1a2ed48a620?auto=format&fit=crop&w=1600&q=85",
-  avatar:"⚖️",speaker:"William",role:"Miembro del Parlamento inglés",
-  dialogue:"«No todos los reinos siguen el mismo camino. En Inglaterra, el Parlamento se enfrentó a los intentos de los reyes de gobernar de forma absolutista. Hubo dos revoluciones: una terminó con la ejecución de Carlos I en 1649; otra provocó la destitución y el exilio de Jacobo II en 1688. Después, Guillermo III aceptó la Declaración de Derechos de 1689».",
-  extra:"La Declaración de Derechos o Bill of Rights sometió los poderes reales al Parlamento. En las Provincias Unidas, la rebelión contra el dominio español dio lugar a una república de siete provincias. Cada una tenía su Parlamento y todas se reunían en los Estados Generales para tomar decisiones comunes. Estos modelos permitieron la participación política de sectores de las clases medias, aunque no eran democracias como las actuales.",
-  note:"En Inglaterra, el Bill of Rights de 1689 limitó los poderes del rey y reforzó al Parlamento. Las Provincias Unidas organizaron una república formada por siete provincias.",
-  q:"¿Qué estableció la Declaración de Derechos inglesa de 1689?",
-  a:["La autoridad ilimitada del monarca","La subordinación del Parlamento al ejército","La limitación de los poderes reales y el fortalecimiento del Parlamento","La desaparición de todas las instituciones representativas"],correct:2,
-  explanation:"El Bill of Rights de 1689 sometió los poderes reales al Parlamento y consolidó el régimen parlamentario inglés."
- }
- ]
-},
-
-/* PARTE V: LA ILUSTRACIÓN */
-{
- title:"Parte V · La Ilustración",
- subtitle:"La razón y la crítica al Antiguo Régimen",
- scenes:[
- {
-  title:"El siglo de las luces",caption:"LA RAZÓN Y LA LIBERTAD",
-  image:"https://images.unsplash.com/photo-1507842217343-583bb7270b66?auto=format&fit=crop&w=1600&q=85",
-  avatar:"🕯️",speaker:"Immanuel Kant",role:"Filósofo ilustrado",
-  dialogue:"«¡Viajero del futuro! No aceptes una idea solo porque siempre se haya repetido. Atrévete a pensar por ti mismo. La razón puede ayudarnos a abandonar la ignorancia y las limitaciones que nos imponen la tradición, la superstición o la autoridad».",
-  extra:"Kant describió la Ilustración como la salida del ser humano de su minoría de edad. Su lema, Sapere aude, significa «atrévete a saber». Los ilustrados confiaban en la razón, la libertad, la educación y el conocimiento como instrumentos para mejorar la vida humana. La felicidad era uno de sus objetivos.",
-  note:"El pensamiento ilustrado defendía la razón frente a la tradición y la superstición, la autonomía del poder civil, la tolerancia religiosa, la educación y el progreso material.",
-  q:"¿Qué significa el lema de Kant «Sapere aude»?",
-  a:["Obedece siempre a la autoridad","Atrévete a saber y a pensar por ti mismo","Rechaza todo conocimiento científico","Acepta la tradición sin cuestionarla"],correct:1,
-  explanation:"Sapere aude se traduce como «atrévete a saber». Resume la invitación ilustrada a utilizar la propia razón."
- },
- {
-  title:"El encuentro con John Locke",caption:"LOS ORÍGENES DE LA ILUSTRACIÓN",
-  image:"https://images.unsplash.com/photo-1519682337058-a94d519337bc?auto=format&fit=crop&w=1600&q=85",
-  avatar:"📜",speaker:"John Locke",role:"Filósofo inglés",
-  dialogue:"«Mis ideas han contribuido a cuestionar el poder absoluto. El gobierno no debe convertirse en una autoridad tiránica. Si el poder se vuelve contrario a los derechos y al pacto que lo justifica, existe un derecho de rebelión frente a la tiranía».",
-  extra:"La Ilustración comenzó a desarrollarse entre 1680 y 1730 en Inglaterra y las Provincias Unidas. Después se difundió a Francia y a otras regiones europeas. Desde mediados del siglo XVIII se extendió por Europa, con Francia como uno de sus principales centros. Locke fue un precursor del liberalismo político: criticó el absolutismo, defendió el derecho de rebelión frente a la tiranía y distinguió entre poder legislativo y ejecutivo.",
-  note:"Locke criticó el absolutismo, defendió el pacto social y el derecho de rebelión frente a la tiranía. Diferenció el poder legislativo del ejecutivo.",
-  q:"¿Qué defendía John Locke frente a un gobierno tiránico?",
-  a:["El derecho de rebelión frente a la tiranía","La concentración de todos los poderes en el rey","La eliminación de toda representación política","La obediencia ilimitada al monarca"],correct:0,
-  explanation:"Locke criticó el absolutismo y defendió el derecho de rebelión frente a la tiranía."
- },
- {
-  title:"La Enciclopedia",caption:"EL CONOCIMIENTO AL ALCANCE DE TODOS",
-  image:"https://images.unsplash.com/photo-1509021436665-8f07dbf5bf1d?auto=format&fit=crop&w=1600&q=85",
-  avatar:"📚",speaker:"Denis Diderot",role:"Filósofo y director de la Enciclopedia",
-  dialogue:"«¡Bienvenido a nuestro proyecto! Queremos reunir el conocimiento y hacerlo circular. La ciencia, la técnica y la reflexión pueden transformar la sociedad. No pretendemos llenar estanterías sin más: queremos que las personas comprendan el mundo en el que viven».",
-  extra:"La Enciclopedia fue un proyecto colectivo de filósofos franceses dirigido por Diderot y d’Alembert. Su primer volumen apareció en 1751. Defendía la tolerancia, la modernización de la economía y el interés por la ciencia y la técnica. La obra principal terminó en 1772, con 28 volúmenes; los suplementos se publicaron hasta 1780.",
-  note:"La Enciclopedia fue dirigida por Diderot y d’Alembert. Su primer volumen se publicó en 1751 y difundió ideas ilustradas, científicas y técnicas.",
-  q:"¿Quiénes dirigieron la Enciclopedia?",
-  a:["Locke y Rousseau","Diderot y d’Alembert","Voltaire y Montesquieu","Kant y Luis XIV"],correct:1,
-  explanation:"La Enciclopedia fue dirigida por Denis Diderot y Jean le Rond d’Alembert."
- },
- {
-  title:"El salón de Montesquieu",caption:"LA DIVISIÓN DE PODERES",
-  image:"https://images.unsplash.com/photo-1577083552431-6e5fd01aa342?auto=format&fit=crop&w=1600&q=85",
-  avatar:"⚖️",speaker:"Montesquieu",role:"Filósofo y pensador político",
-  dialogue:"«Imagina un Estado en el que una sola persona haga las leyes, las ejecute y decida los juicios. ¿Qué impediría que abusara de su autoridad? Para evitarlo, los poderes deben estar separados y equilibrarse».",
-  extra:"Montesquieu defendió la división de poderes. El poder legislativo debía elaborar las leyes y corresponder al Parlamento; el ejecutivo debía gobernar y corresponder al rey; y el judicial debía ser independiente. La separación buscaba evitar la concentración del poder.",
-  note:"Montesquieu defendió la división entre poder legislativo, ejecutivo y judicial.",
-  q:"Según Montesquieu, ¿qué poder debía ser independiente?",
-  a:["El poder judicial","El poder del monarca absoluto","El poder de los gremios","El poder de la Iglesia"],correct:0,
-  explanation:"Montesquieu defendió que el poder judicial debía ser independiente, junto a la separación de los poderes legislativo y ejecutivo."
- },
- {
-  title:"La biblioteca de Voltaire",caption:"TOLERANCIA Y LIBERTAD DE PENSAMIENTO",
-  image:"https://images.unsplash.com/photo-1521587760476-6c12a4b040da?auto=format&fit=crop&w=1600&q=85",
-  avatar:"✒️",speaker:"Voltaire",role:"Escritor y filósofo ilustrado",
-  dialogue:"«No confundas la fe con el fanatismo ni la discusión con una amenaza. Una sociedad que persigue las ideas diferentes se condena a sí misma a la ignorancia. La tolerancia es imprescindible para convivir y pensar libremente».",
-  extra:"Voltaire criticó el fanatismo, la intolerancia y la superstición religiosa. Defendió la tolerancia y la libertad de pensamiento. Sus ideas contribuyeron a la crítica ilustrada de las instituciones y costumbres tradicionales.",
-  note:"Voltaire fue un defensor de la tolerancia y un crítico del fanatismo, la intolerancia y la superstición religiosa.",
-  q:"¿Qué posición defendía Voltaire?",
-  a:["La intolerancia hacia las ideas diferentes","El fanatismo religioso","La tolerancia y la crítica al fanatismo","La prohibición de la libertad de pensamiento"],correct:2,
-  explanation:"Voltaire defendió la tolerancia y combatió el fanatismo, la intolerancia y la superstición."
- },
- {
-  title:"El contrato social",caption:"ROUSSEAU Y LA SOBERANÍA POPULAR",
-  image:"https://images.unsplash.com/photo-1500530855697-b586d89ba3ee?auto=format&fit=crop&w=1600&q=85",
-  avatar:"🖋️",speaker:"Jean-Jacques Rousseau",role:"Filósofo ilustrado",
-  dialogue:"«La autoridad política no debería apoyarse simplemente en la fuerza o en el nacimiento. Pensemos en un pacto entre los miembros de la sociedad. La soberanía reside en el pueblo y la voluntad general debe orientar la vida colectiva».",
-  extra:"Rousseau desarrolló la idea del contrato social, la soberanía popular y la voluntad general. El contrato social explicaba la relación entre el pueblo y las instituciones políticas. Sus ideas cuestionaban los fundamentos tradicionales del poder y defendían que la legitimidad política debía relacionarse con la comunidad.",
-  note:"Rousseau defendió el contrato social, la soberanía popular y la voluntad general.",
-  q:"¿Qué idea política se asocia especialmente con Rousseau?",
-  a:["La soberanía popular y el contrato social","La monarquía absoluta sin límites","El derecho divino de los reyes","La defensa de los privilegios estamentales"],correct:0,
-  explanation:"Rousseau defendió el contrato social, la soberanía popular y la voluntad general."
- },
- {
-  title:"El último censor",caption:"EL ANTIGUO RÉGIMEN CONTRAATACA",
-  image:"https://images.unsplash.com/photo-1518709268805-4e9042af9f23?auto=format&fit=crop&w=1600&q=85",
-  avatar:"🛡️",speaker:"El censor real",role:"Defensor ficticio del Antiguo Régimen",
-  dialogue:"«¡Basta de libros y de filósofos! ¿Pretendes que cualquiera cuestione las costumbres, la autoridad y los privilegios? Responde a mis preguntas y demostrarás si has comprendido las ideas que tanto inquietan a esta corte».",
-  extra:"El censor representa a quienes se oponían a la difusión de las nuevas ideas. Para superar su desafío tendrás que distinguir las propuestas de los ilustrados y reconocer sus críticas al Antiguo Régimen.",
-  note:"La Ilustración cuestionó la tradición, la superstición, la intolerancia y las formas de autoridad que se oponían a la razón y a la libertad.",
-  q:"Verdadero o falso: la Ilustración defendía que la educación y la razón podían ayudar a emancipar intelectualmente a las personas.",
-  a:["Verdadero","Falso"],correct:0,
-  explanation:"Verdadero. Los ilustrados consideraban la razón y la educación instrumentos fundamentales para superar la ignorancia y las limitaciones intelectuales."
- }
- ]
-}
+{title:"La vida antes de las revoluciones",subtitle:"Parte I · Población y campo",scenes:[
+["🌾","Margot, campesina","«La mayoría vivimos de la tierra. Las cosechas deciden si tendremos pan. Nacen muchos niños, pero también mueren muchas personas: una mala cosecha o una epidemia pueden arruinar una familia».","En el Antiguo Régimen predominaba un régimen demográfico de natalidad y mortalidad elevadas. El crecimiento de la población era lento e irregular.",{q:"¿Qué caracterizaba el régimen demográfico antiguo?",a:["Natalidad y mortalidad elevadas","Natalidad y mortalidad muy bajas","Ausencia de epidemias","Crecimiento constante"],c:0,w:"La natalidad era elevada, pero también la mortalidad."}],
+["🧑‍⚕️","Étienne, médico de la villa","«Durante el siglo XVIII la población comenzó a crecer con más fuerza. Las crisis de mortalidad fueron perdiendo intensidad».","En la segunda mitad del siglo XVIII descendió la mortalidad mientras la natalidad continuó elevada durante un tiempo. Comenzó así una transición demográfica.",{q:"En la segunda mitad del siglo XVIII descendió la mortalidad mientras la natalidad siguió alta.",a:["Verdadero","Falso"],c:0,w:"Ese cambio favoreció el crecimiento de la población."}],
+["🚜","Pierre, agricultor","«La tierra nos da de comer, pero dependemos del clima. Una helada o una plaga pueden destruir la cosecha».","La economía era principalmente agraria. Más del 80 % de la población vivía en el campo. La agricultura era poco productiva y dependía de las condiciones naturales.",{q:"¿Qué proporción aproximada vivía en el campo?",a:["Más del 80 %","Un 20 %","La mitad","Menos del 10 %"],c:0,w:"El libro señala que más del 80 % de la población vivía en el campo."}],
+["🌳","El agrimensor","«Observa estos campos: unos están abiertos y otros separados por setos».","En el openfield había grandes extensiones abiertas, sin cercas, dedicadas sobre todo al cereal. En el bocage las parcelas estaban delimitadas por vallas o setos. También existían tierras comunales.",{q:"¿Qué caracteriza al bocage?",a:["Parcelas delimitadas por setos o vallas","Campos abiertos sin límites","Una fábrica estatal","Un impuesto señorial"],c:0,w:"El bocage se caracteriza por parcelas delimitadas."}],
+["🏰","El recaudador del señorío","«El campesino debe pagar por la tierra, por ciertos derechos señoriales y también a la Iglesia».","El señorío territorial implicaba la propiedad de la tierra y el cobro de rentas. En el jurisdiccional el señor ejercía justicia y cobraba derechos. Los campesinos también pagaban impuestos a la Corona y el diezmo al clero.",{q:"¿Qué era el diezmo eclesiástico?",a:["El 10 % de la cosecha destinado al clero","Un impuesto exclusivo del rey","Una renta por usar el molino","Un servicio militar"],c:0,w:"El diezmo equivalía al 10 % de la cosecha."}]
+]},
+{title:"Artesanía y comercio",subtitle:"Parte II · Producción y mercados",scenes:[
+["🧵","El maestro gremial","«Nuestro oficio está regulado. Los gremios controlan el acceso al trabajo y establecen normas de producción».","La producción artesanal seguía teniendo un papel importante. El sistema gremial regulaba los oficios, el acceso a ellos y las condiciones de producción.",{q:"¿Qué regulaban los gremios?",a:["Los oficios y sus condiciones de producción","Las elecciones parlamentarias","El comercio colonial exclusivamente","Los ejércitos reales"],c:0,w:"Los gremios regulaban los oficios artesanales."}],
+["🏡","El mercader","«Entrego lana a familias campesinas. Ellas trabajan en sus casas y después recojo los productos».","El trabajo doméstico o sistema doméstico permitía al comerciante entregar materias primas a familias campesinas y recoger después los productos elaborados.",{q:"¿En qué consistía el sistema doméstico?",a:["Trabajo en hogares campesinos con materia prima del mercader","Producción exclusiva en grandes fábricas modernas","Trabajo obligatorio en palacios","Intercambio sin comerciantes"],c:0,w:"El comerciante proporcionaba la materia prima y recogía el producto."}],
+["🏭","El funcionario real","«El Estado patrocina manufacturas para impulsar determinadas producciones».","Las manufacturas reales eran establecimientos patrocinados por el Estado. No eran todavía fábricas industriales modernas.",{q:"Las manufacturas reales eran fábricas industriales modernas como las del siglo XIX.",a:["Verdadero","Falso"],c:1,w:"Eran establecimientos patrocinados por el Estado, pero no fábricas industriales modernas."}],
+["🚢","El comerciante portuario","«Los barcos conectan Europa con sus colonias. Algunas compañías reciben privilegios y monopolios».","El comercio internacional se expandió ligado a la expansión colonial. Existían monopolios y compañías privilegiadas. En el interior había ferias, mercados periódicos, comerciantes itinerantes y centros de contratación.",{q:"¿Con qué estuvo relacionado el crecimiento del comercio internacional?",a:["Con la expansión colonial","Con la desaparición de los puertos","Con el fin de los mercados","Con la prohibición de comerciar"],c:0,w:"La expansión colonial impulsó el comercio internacional."}]
+]},
+{title:"La sociedad de los privilegios",subtitle:"Parte III · La sociedad estamental",scenes:[
+["👑","El noble","«Mi nacimiento me concede privilegios que un campesino no posee».","La sociedad del Antiguo Régimen era estamental y se dividía en nobleza, clero y tercer estado. La posición social dependía en gran medida del nacimiento.",{q:"¿Cuáles eran los tres estamentos?",a:["Nobleza, clero y tercer estado","Reyes, soldados y comerciantes","Campesinos, artesanos y jueces","Burguesía, ejército y Parlamento"],c:0,w:"La sociedad se organizaba en nobleza, clero y tercer estado."}],
+["⛪","Padre Esteban","«El clero tiene una posición privilegiada. Hay diferencias entre el clero regular y el secular».","El clero era un estamento privilegiado. Se distinguía entre clero regular, sujeto a una regla religiosa, y clero secular, que vivía en contacto con los fieles.",{q:"¿Qué diferencia al clero regular?",a:["Está sujeto a una regla religiosa","Está formado por todos los campesinos","No pertenece a la Iglesia","Dirige los gremios"],c:0,w:"El clero regular sigue una regla religiosa."}],
+["🏛️","Beatriz, comerciante","«Tengo riqueza y negocios, pero no disfruto de los mismos privilegios que la nobleza».","El tercer estado reunía grupos muy diferentes: burguesía, grupos urbanos y campesinado. La burguesía podía alcanzar riqueza, pero carecía de los privilegios jurídicos de los estamentos privilegiados.",{q:"¿A qué estamento pertenecía la burguesía?",a:["Al tercer estado","A la nobleza por definición","Al clero regular","A la familia real"],c:0,w:"La burguesía formaba parte del tercer estado."}],
+["🌾","Un campesino","«Soportamos buena parte de los impuestos, mientras los privilegiados disfrutan de exenciones».","La desigualdad jurídica y fiscal era una característica esencial de la sociedad estamental. Nobleza y clero disfrutaban de privilegios, mientras el tercer estado soportaba gran parte de las cargas.",{q:"La sociedad estamental se caracterizaba por la igualdad fiscal.",a:["Verdadero","Falso"],c:1,w:"Existían importantes desigualdades jurídicas y fiscales."}],
+["⚖️","La voz de la plaza","«Cada vez más personas cuestionan que los privilegios dependan del nacimiento».","Las diferencias entre los estamentos y las cargas soportadas por el tercer estado generaban tensiones sociales y alimentaban críticas al orden establecido.",{q:"¿Qué elemento generaba tensiones sociales?",a:["La desigualdad de derechos y cargas","La igualdad de todos los estamentos","La desaparición de los privilegios","La ausencia de impuestos"],c:0,w:"La desigualdad jurídica y fiscal era una fuente de tensión."}]
+]},
+{title:"El absolutismo y su práctica de gobierno",subtitle:"Parte IV · Monarquía y poder",scenes:[
+["👑","El consejero real","«El rey concentra los poderes del Estado. Su autoridad no debería tener límites».","La monarquía absoluta se impuso desde mediados del siglo XVII siguiendo el ejemplo de Luis XIV de Francia. La teoría defendía que el rey reunía todos los poderes del Estado.",{q:"¿Qué defendía la teoría absolutista?",a:["Que el rey reunía todos los poderes del Estado","Que el Parlamento elegía siempre al rey","Que no existía ejército","Que los campesinos gobernaban"],c:0,w:"La teoría absolutista atribuía al monarca todos los poderes."}],
+["🏰","El intendente","«El rey necesita funcionarios para hacer llegar sus decisiones a los territorios».","Los monarcas ampliaron el control territorial y crearon funcionarios, como los intendentes en Francia, para reforzar su autoridad local. Sin embargo, dependían de poderes locales y grandes señores.",{q:"¿Qué eran los intendentes en Francia?",a:["Funcionarios que ayudaban a extender el poder real","Representantes elegidos por campesinos","Jefes de gremios","Embajadores de las colonias"],c:0,w:"Los intendentes eran funcionarios de la administración real."}],
+["📜","El juez señorial","«El rey no administra toda la justicia directamente. Los señores conservan atribuciones en sus dominios».","La justicia seguía dispersa. Los señores jurisdiccionales conservaban atribuciones judiciales en sus dominios. La nobleza y el clero mantenían privilegios fiscales.",{q:"El poder de los monarcas absolutos estaba completamente libre de límites en la práctica.",a:["Verdadero","Falso"],c:1,w:"La resistencia local, las instituciones y los privilegios limitaban su autoridad."}],
+["💡","Un reformista ilustrado","«Podemos mejorar la economía, la administración y la educación sin acabar con el poder del monarca».","El despotismo ilustrado impulsó reformas económicas, científicas, educativas y administrativas, pero no alteró las bases del Antiguo Régimen: se mantuvieron la sociedad estamental y el régimen señorial.",{q:"¿Qué mantuvo el despotismo ilustrado?",a:["La sociedad estamental y el régimen señorial","La soberanía popular","La igualdad fiscal completa","La desaparición de la monarquía"],c:0,w:"Las reformas no transformaron las bases del Antiguo Régimen."}],
+["🏛️","William, partidario del Parlamento","«En Inglaterra el Parlamento logró limitar el poder de la Corona».","En Inglaterra, dos revoluciones culminaron en la destitución de Jacobo II en 1688. Guillermo III firmó la Declaración de Derechos de 1689, que sometió los poderes reales al Parlamento. Las Provincias Unidas establecieron una república de siete provincias.",{q:"¿Qué estableció la Declaración de Derechos de 1689?",a:["Sometió los poderes reales al Parlamento","Restauró el poder absoluto sin límites","Eliminó el Parlamento","Concedió el voto universal"],c:0,w:"El Bill of Rights limitó los poderes reales y reforzó al Parlamento."}]
+]},
+{title:"Ilustración y crítica al Antiguo Régimen",subtitle:"Parte V · La razón frente a la tradición",scenes:[
+["🕯️","Immanuel Kant","«¡Atrévete a saber! La Ilustración significa salir de la minoría de edad y pensar por uno mismo».","El pensamiento ilustrado situó la razón y la libertad en el centro. Criticó la tradición y la superstición, defendió la tolerancia, la educación, las ciencias experimentales y el progreso material. La felicidad se consideraba un objetivo humano.",{q:"¿Qué significa el lema de Kant Sapere aude?",a:["Atrévete a saber y piensa por ti mismo","Obedece siempre a la tradición","Rechaza la educación","Acepta la superstición"],c:0,w:"Kant invitaba a usar la propia razón y salir de la minoría de edad."}],
+["📚","John Locke","«El poder político debe basarse en un pacto. Si el gobernante se convierte en tirano, existe derecho a rebelarse».","Locke fue precursor del liberalismo político. Criticó el absolutismo, defendió el derecho de rebelión frente a la tiranía y distinguió entre poder legislativo, que aprueba leyes, y ejecutivo, que gobierna. La Ilustración comenzó a difundirse desde Inglaterra y las Provincias Unidas entre 1680 y 1730.",{q:"¿Qué defendió Locke frente a la tiranía?",a:["El derecho de rebelión","El poder ilimitado del monarca","La supresión de las leyes","La desaparición del pacto social"],c:0,w:"Locke defendió el derecho de rebelión frente a la tiranía."}],
+["📖","Diderot y d’Alembert","«Reuniremos el conocimiento humano para que pueda difundirse».","La Enciclopedia fue dirigida por Diderot y d’Alembert. Su primer volumen apareció en 1751. La obra terminó en 1772 con 28 volúmenes y tuvo suplementos hasta 1780. Defendía la tolerancia, la ciencia, la técnica y la modernización económica.",{q:"¿En qué año apareció el primer volumen de la Enciclopedia?",a:["1751","1689","1772","1789"],c:0,w:"El primer volumen apareció en 1751."}],
+["⚖️","Montesquieu","«Para evitar los abusos, los poderes deben estar separados».","Montesquieu defendió la separación de poderes: legislativo, ejercido por el Parlamento; ejecutivo, ejercido por el rey; y judicial, independiente.",{q:"¿Qué poder debía ser independiente según Montesquieu?",a:["El judicial","El comercial","El religioso","El militar"],c:0,w:"Montesquieu defendía un poder judicial independiente."}],
+["🪶","Voltaire","«La intolerancia y el fanatismo impiden que las personas piensen libremente».","Voltaire defendió la tolerancia y combatió el fanatismo, la intolerancia y la superstición religiosa. Su pensamiento criticaba las actitudes contrarias a la razón.",{q:"¿Qué defendía Voltaire?",a:["La tolerancia","El fanatismo religioso","La censura de toda crítica","La superstición"],c:0,w:"Voltaire fue un defensor de la tolerancia."}],
+["🗳️","Jean-Jacques Rousseau","«La soberanía reside en el pueblo. La comunidad política se funda en un contrato social y en la voluntad general».","Rousseau desarrolló el pensamiento del contrato social, la soberanía popular y la voluntad general. El poder político debía derivar de la comunidad y no de un derecho personal del monarca.",{q:"Según Rousseau, ¿dónde reside la soberanía?",a:["En el pueblo","En el monarca por nacimiento","En la nobleza exclusivamente","En el clero"],c:0,w:"Rousseau defendía la soberanía popular."}]
+]}
 ];
 
-function showScreen(id){
- document.querySelectorAll('.screen').forEach(s=>s.classList.remove('active'));
- $(id).classList.add('active');
- window.scrollTo(0,0);
+function show(id){document.querySelectorAll(".screen").forEach(s=>s.classList.remove("active"));$(id).classList.add("active");window.scrollTo(0,0)}
+function save(){localStorage.setItem("crononauta_state",JSON.stringify(state));localStorage.setItem("crononauta_player",JSON.stringify(player))}
+function load(){
+ try{let p=JSON.parse(localStorage.getItem("crononauta_player"));if(p)player=p}catch(e){}
+ try{let s=JSON.parse(localStorage.getItem("crononauta_state"));if(s)state={...state,...s}}catch(e){}
 }
-
-function persist(){
- localStorage.setItem('crononauta_state',JSON.stringify(state));
- localStorage.setItem('crononauta_player',JSON.stringify(player));
-}
-
-function loadSaved(){
- try{
-  const p=JSON.parse(localStorage.getItem('crononauta_player'));
-  if(p)player=p;
-  const s=JSON.parse(localStorage.getItem('crononauta_state'));
-  if(s)state={...state,...s};
- }catch(e){}
-}
-
 function saveProfile(){
- const name=$('playerName').value.trim();
- if(!name){alert('Escribe tu nombre para comenzar.');return;}
- player.name=name;
- player.gender=$('playerGender').value;
- player.clothes=$('playerClothes').value;
- updateAll();
- showScreen('prologue');
+ let n=$("first").value.trim(),l=$("last").value.trim();
+ if(!n||!l){alert("Escribe tu nombre y apellido.");return}
+ player={name:n+" "+l,avatar:$("avatar").value,outfit:$("outfit").value};
+ $("introName").textContent=player.name+" · "+player.outfit;$("introAvatar").textContent=player.avatar;
+ save();show("prologue")
 }
-
-function updateAll(){
- const hearts='♥ '.repeat(Math.max(0,state.lives))+'♡ '.repeat(3-Math.max(0,state.lives));
- ['livesTop','mapLives','gameLives','endingLives'].forEach(id=>{if($(id))$(id).textContent=hearts;});
- ['profileTop','mapName','gameName','endingName'].forEach(id=>{if($(id))$(id).textContent=player.name;});
- if($('mistakesTop'))$('mistakesTop').textContent='Errores: '+state.mistakes+'/3';
- renderMap();
- persist();
-}
-
 function renderMap(){
- const grid=$('mapGrid');
- if(!grid)return;
- grid.innerHTML='';
- const icons=['🌾','⚒️','🏛️','👑','💡'];
- parts.forEach((p,i)=>{
-  const done=state.completed.includes(i);
-  const unlocked=i===0||state.completed.includes(i-1);
-  const div=document.createElement('div');
-  div.className='map-tile'+(!unlocked?' locked':'');
-  div.innerHTML=`<div class="symbol">${icons[i]}</div><h3>${p.title}</h3><p>${done?'Completada':unlocked?'Disponible':'Bloqueada'}</p>`;
-  grid.appendChild(div);
- });
- $('continueBtn').disabled=state.currentPart>=parts.length;
- $('mapMessage').textContent=state.currentPart<parts.length
-  ?'Tu siguiente destino es: '+parts[state.currentPart].title
-  :'¡Has completado el Tema 1! Tu próximo destino histórico será la Revolución industrial.';
+ $("status").innerHTML=`<span>❤️ Vidas: ${state.lives}</span><span>❌ Fallos acumulados: ${state.errors}/3</span>`;
+ $("timeline").innerHTML=parts.map((p,i)=>`<div class="step ${state.completed.includes(i)?"done":i===state.part?"current":""}">${i+1} · ${["Campo","Comercio","Sociedad","Absolutismo","Ilustración"][i]}</div>`).join("");
+ $("mapParts").innerHTML=parts.map((p,i)=>`<div class="card"><strong>${i+1}. ${p.subtitle}</strong><p>${p.title}</p><p class="muted">${state.completed.includes(i)?"Completada":i<=state.part?"Disponible":"Bloqueada"}</p>${i<=state.part&&!state.completed.includes(i)?`<button class="primary" onclick="beginPart(${i})">Entrar en esta etapa</button>`:""}</div>`).join("");
 }
-
-function startPart(){
- if(state.currentPart>=parts.length){showScreen('ending');return;}
- renderScene();
- showScreen('game');
-}
-
+function beginPart(i){state.part=i;state.scene=0;save();renderScene();show("game")}
 function renderScene(){
- const part=parts[state.currentPart];
- const scene=part.scenes[state.currentScene];
- if(!part||!scene)return;
- answered=false;
- $('partEyebrow').textContent='Tema 1 · '+part.subtitle;
- $('partTitle').textContent=part.title;
- $('sceneCounter').textContent='Escena '+(state.currentScene+1)+' de '+part.scenes.length;
- $('progressBar').style.width=((state.currentScene+1)/part.scenes.length*100)+'%';
- $('sceneImage').style.backgroundImage=`url("${scene.image}")`;
- $('sceneCaption').textContent=scene.caption;
- $('speakerAvatar').textContent=scene.avatar;
- $('speakerName').textContent=scene.speaker;
- $('speakerRole').textContent=scene.role;
- $('dialogueText').textContent=scene.dialogue;
- $('extraDialogue').textContent=scene.extra;
- $('bookNote').innerHTML='<b>EL LIBRO:</b> '+scene.note;
- $('questionText').textContent=scene.q;
- $('challengeLabel').textContent=scene.a.length===2?'Desafío de verdadero o falso':'Pon a prueba tu conocimiento';
- $('answerList').innerHTML='';
- $('feedback').textContent='';
- $('nextButton').style.display='none';
- scene.a.forEach((answer,i)=>{
-  const b=document.createElement('button');
-  b.className='answer';
-  b.textContent=scene.a.length===2?answer:String.fromCharCode(65+i)+'. '+answer;
-  b.onclick=()=>answerQuestion(i,b);
-  $('answerList').appendChild(b);
- });
- updateAll();
- window.scrollTo(0,0);
+ let p=parts[state.part],s=p.scenes[state.scene];
+ $("partKicker").textContent=`Tema 1 · ${p.subtitle} · Escena ${state.scene+1} de ${p.scenes.length}`;
+ $("partTitle").textContent=p.title;
+ $("gameStatus").innerHTML=`<span>❤️ ${state.lives} vidas</span><span>❌ ${state.errors}/3 fallos</span>`;
+ $("sceneProgress").style.width=((state.scene+1)/p.scenes.length*100)+"%";
+ $("sceneContent").innerHTML=`<div class="story"><div class="portrait">${s[0]}</div><div><span class="tag">PERSONAJE DEL VIAJE</span><h3>${s[1]}</h3><p>${s[2]}</p></div></div><div class="card"><h3>Lección histórica</h3><p>${s[3]}</p></div><div class="card"><strong>El desafío se acerca...</strong><p>Escucha, observa y recuerda los detalles. Al final de esta escena tendrás que responder a una pregunta.</p></div>`;
+ $("sceneActions").innerHTML=`<button class="primary" onclick="challenge()">Continuar</button><button class="secondary" onclick="show('map');renderMap()">Mapa</button>`;
+ save()
 }
-
-function getLearnedQuestions(){
- const pool=[];
- for(let p=0;p<=state.currentPart;p++){
-  parts[p].scenes.forEach(s=>pool.push({
-   q:s.q,a:s.a,correct:s.correct,explanation:s.explanation
-  }));
- }
- return pool;
+function challenge(){
+ let s=parts[state.part].scenes[state.scene][4];
+ $("sceneContent").innerHTML=`<div class="story"><div class="portrait">⚔️</div><div><span class="tag">ANTAGONISTA · PRUEBA</span><h3>El guardián de la época</h3><p>«No pasarás hasta demostrar que has comprendido lo que acabas de aprender».</p></div></div><div class="quizbox"><p class="question">${s.q}</p><div class="answers">${s.a.map((a,i)=>`<button class="choice" id="answer${i}" onclick="answerScene(${i})">${String.fromCharCode(65+i)}. ${a}</button>`).join("")}</div><div id="feedback"></div></div>`;
+ $("sceneActions").innerHTML=`<button class="secondary" onclick="renderScene()">Volver a la explicación</button>`
 }
-
-function answerQuestion(index,button){
- if(answered||state.inDungeon)return;
- answered=true;
- const scene=parts[state.currentPart].scenes[state.currentScene];
- const buttons=[...$('answerList').children];
- buttons.forEach((b,i)=>{
-  b.disabled=true;
-  if(i===scene.correct)b.classList.add('correct');
- });
- if(index===scene.correct){
-  button.classList.add('correct');
-  $('feedback').textContent='¡Correcto! '+scene.explanation;
- }else{
-  button.classList.add('wrong');
-  $('feedback').textContent='No es correcto. '+scene.explanation;
-  registerMistake();
- }
- $('nextButton').style.display='inline-block';
- persist();
+function answerScene(i){
+ let s=parts[state.part].scenes[state.scene][4],good=i===s.c;
+ s.a.forEach((_,j)=>{let b=$("answer"+j);b.disabled=true;if(j===s.c)b.classList.add("correct");else if(j===i)b.classList.add("wrong")});
+ if(good){$("feedback").innerHTML=`<div class="feedback good"><strong>¡Correcto!</strong> ${s.w}</div>`}
+ else{$("feedback").innerHTML=`<div class="feedback bad"><strong>Respuesta incorrecta.</strong> ${s.w}</div>`;state.errors++}
+ $("gameStatus").innerHTML=`<span>❤️ ${state.lives} vidas</span><span>❌ ${state.errors}/3 fallos</span>`;
+ $("sceneActions").innerHTML=`<button class="primary" onclick="afterAnswer(${good})">Continuar</button>`;
+ save()
 }
-
-function registerMistake(){
- state.mistakes++;
- if(state.mistakes>=3){
-  state.mistakes=0;
-  state.lives--;
-  persist();
-  updateAll();
-  if(state.lives<=0)setTimeout(showGameOver,700);
-  else setTimeout(openDungeon,700);
- }else updateAll();
+function afterAnswer(good){
+ if(!good&&state.errors>=3){state.errors=0;state.lives--;save();if(state.lives<=0){gameOver();return}startDungeon();return}
+ nextScene()
 }
-
 function nextScene(){
- if(state.inDungeon)return;
- const part=parts[state.currentPart];
- if(state.currentScene<part.scenes.length-1){
-  state.currentScene++;
-  persist();
-  renderScene();
- }else{
-  if(!state.completed.includes(state.currentPart))state.completed.push(state.currentPart);
-  state.currentPart++;
-  state.currentScene=0;
-  persist();
-  updateAll();
-  if(state.currentPart>=parts.length)showScreen('ending');
-  else showScreen('map');
+ if(state.scene<parts[state.part].scenes.length-1){state.scene++;renderScene()}
+ else{
+  if(!state.completed.includes(state.part))state.completed.push(state.part);
+  if(state.part===parts.length-1){save();show("ending")}
+  else{state.part++;state.scene=0;save();show("map");renderMap()}
  }
 }
-
-function openDungeon(){
- state.inDungeon=true;
- dungeonPool=getLearnedQuestions();
- dungeonCorrect=0;
- $('dungeonModal').classList.add('show');
- renderDungeonQuestion();
- persist();
-}
-
-function renderDungeonQuestion(){
- const q=dungeonPool[Math.floor(Math.random()*dungeonPool.length)];
- activeQuestion=q;
- $('dungeonProgress').textContent='Pregunta '+(dungeonCorrect+1)+' de 3';
- $('dungeonQuestion').textContent=q.q;
- $('dungeonFeedback').textContent='';
- $('dungeonAnswers').innerHTML='';
- q.a.forEach((a,i)=>{
-  const b=document.createElement('button');
-  b.className='answer';
-  b.textContent=q.a.length===2?a:String.fromCharCode(65+i)+'. '+a;
-  b.onclick=()=>answerDungeon(i,b);
-  $('dungeonAnswers').appendChild(b);
- });
-}
-
-function answerDungeon(index,button){
- const buttons=[...$('dungeonAnswers').children];
- buttons.forEach(b=>b.disabled=true);
- if(index===activeQuestion.correct){
-  button.classList.add('correct');
-  dungeonCorrect++;
-  $('dungeonFeedback').textContent='¡Bien! '+activeQuestion.explanation;
-  if(dungeonCorrect>=3){
-   $('dungeonFeedback').textContent='¡Has escapado! La puerta se abre.';
-   setTimeout(closeDungeon,1300);
-  }else setTimeout(renderDungeonQuestion,1500);
- }else{
-  button.classList.add('wrong');
-  $('dungeonFeedback').textContent='La respuesta no es correcta. La prueba vuelve a empezar.';
-  dungeonCorrect=0;
-  setTimeout(renderDungeonQuestion,1400);
+function dungeonPool(){
+ let pool=[];
+ for(let p=0;p<=state.part;p++){
+  for(let j=0;j<parts[p].scenes.length;j++){
+   let s=parts[p].scenes[j][4];pool.push({q:s.q,a:s.a,c:s.c,w:s.w})
+  }
  }
+ return pool
 }
-
-function closeDungeon(){
- state.inDungeon=false;
- $('dungeonModal').classList.remove('show');
- persist();
- updateAll();
- renderScene();
- showScreen('game');
+function startDungeon(){
+ dungeon={index:0,streak:0,questions:dungeonPool()};
+ $("modal").classList.remove("hidden");dungeonQuestion()
 }
-
-function showGameOver(){
- $('dungeonModal').classList.remove('show');
- const old=$('gameOverModal');
- if(old)old.remove();
- const modal=document.createElement('div');
- modal.className='modal show';
- modal.id='gameOverModal';
- modal.innerHTML=`
- <div class="modal-card">
-  <div class="dungeon-art">⌛</div>
-  <h2>El tiempo se ha detenido</h2>
-  <p>Has agotado tus tres vidas. Pero un crononauta nunca abandona su misión.</p>
-  <p>Podrás volver al último punto de control conservando las partes que ya has completado.</p>
-  <button class="btn" onclick="restartCheckpoint()">Volver a intentarlo</button>
- </div>`;
- document.body.appendChild(modal);
+function dungeonQuestion(){
+ let q=dungeon.questions[(dungeon.index*3+dungeon.streak)%dungeon.questions.length];
+ $("modalKicker").textContent="Mazmorra del conocimiento · Prueba de escape";
+ $("modalTitle").textContent=`Pregunta ${dungeon.streak+1} de 3`;
+ $("modalBody").innerHTML=`<p>${q.q}</p><div class="answers">${q.a.map((a,i)=>`<button class="choice" onclick="dungeonAnswer(${i})">${String.fromCharCode(65+i)}. ${a}</button>`).join("")}</div><p class="muted">Necesitas tres respuestas correctas seguidas para escapar.</p>`;
+ $("modalActions").innerHTML=`<span>Racha: ${dungeon.streak}/3</span>`
 }
-
-function restartCheckpoint(){
- const m=$('gameOverModal');
- if(m)m.remove();
- state.lives=3;
- state.mistakes=0;
- state.inDungeon=false;
- persist();
- updateAll();
- renderScene();
- showScreen('game');
+function dungeonAnswer(i){
+ let q=dungeon.questions[(dungeon.index*3+dungeon.streak)%dungeon.questions.length];
+ if(i===q.c){dungeon.streak++;if(dungeon.streak>=3){$("modal").classList.add("hidden");alert("¡Has escapado de la mazmorra!");renderScene();show("game");return}}
+ else{dungeon.streak=0;dungeon.index++;alert("Respuesta incorrecta. La prueba vuelve a empezar. "+q.w)}
+ dungeonQuestion()
 }
-
-loadSaved();
-updateAll();
+function gameOver(){
+ $("modal").classList.remove("hidden");$("modalKicker").textContent="Fin de las vidas";$("modalTitle").textContent="La anomalía te ha atrapado";
+ $("modalBody").innerHTML="<p>Has perdido las tres vidas. Puedes reiniciar el punto de control. Conservarás tu personaje y las partes ya completadas.</p>";
+ $("modalActions").innerHTML=`<button class="primary" onclick="restartCheckpoint()">Reintentar punto de control</button><button class="secondary" onclick="showMapFromModal()">Volver al mapa</button>`
+}
+function restartCheckpoint(){state.lives=3;state.errors=0;save();$("modal").classList.add("hidden");renderScene();show("game")}
+function showMapFromModal(){$("modal").classList.add("hidden");show("map");renderMap()}
+load();
+if(localStorage.getItem("crononauta_player")){$("first").value=player.name.split(" ")[0]||"";$("last").value=player.name.split(" ").slice(1).join(" ");$("avatar").value=player.avatar;$("outfit").value=player.outfit}
 </script>
 </body>
 </html>
