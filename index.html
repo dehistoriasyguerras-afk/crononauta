@@ -1,3 +1,4 @@
+
 <!DOCTYPE html>
 <html lang="es">
 <head>
@@ -168,7 +169,7 @@ main{max-width:1050px;margin:auto;padding:25px 17px 60px}
   <div class="chapter-heading"><div class="eyebrow">Tu diario de viaje</div><h1>Europa en el Antiguo Régimen</h1><p>Explora cada etapa. El conocimiento será tu mejor defensa.</p></div>
   <div class="story-card">
    <p><strong>Mateo:</strong> «Si quieres entender este mundo, tendrás que conocer cómo vive su gente. Aquí nada es tan sencillo como parece».</p>
-   <p>Tu viaje comienza en el campo y te llevará por talleres, mercados, palacios y edificios religiosos.</p>
+   <p>Tu viaje comienza en el campo y te llevará por talleres, mercados, palacios y edificios religiosos. Ahora también conocerás los salones y las ideas de la Ilustración.</p>
   </div>
   <div class="section-label">Tu recorrido histórico</div>
   <div class="map-grid" id="mapGrid"></div>
@@ -191,7 +192,7 @@ main{max-width:1050px;margin:auto;padding:25px 17px 60px}
    <div id="extraDialogue"></div>
   </div>
   <div class="story-card">
-   <div class="section-label">Pon a prueba tu conocimiento</div>
+   <div class="section-label" id="challengeLabel">Pon a prueba tu conocimiento</div>
    <div class="question-title" id="questionText"></div>
    <div class="answers" id="answerList"></div>
    <div class="feedback" id="feedback"></div>
@@ -206,11 +207,11 @@ main{max-width:1050px;margin:auto;padding:25px 17px 60px}
  <main>
   <div class="scene-image" style="background-image:url('https://images.unsplash.com/photo-1579783901586-d88db74b4fe4?auto=format&fit=crop&w=1600&q=85')"><div class="image-caption">EL VIAJE CONTINÚA</div></div>
   <div class="story-card end-card">
-   <div class="eyebrow">Fin de la cuarta etapa</div>
-   <h2>Has descubierto cómo funcionaba la monarquía absoluta</h2>
-   <p>Has conocido los límites del poder real, la práctica del gobierno, el despotismo ilustrado y los primeros regímenes parlamentarios.</p>
-   <p><strong>Mateo:</strong> «¡Vaya! Ya sabes más de este mundo que muchos que viven en él. Pero todavía nos queda una gran pregunta: ¿qué ocurre cuando las personas empiezan a cuestionar las ideas de siempre?».</p>
-   <p>La Ilustración será tu siguiente destino.</p>
+   <div class="eyebrow">Fin del Tema 1</div>
+   <h2>Has recorrido el mundo del Antiguo Régimen</h2>
+   <p>Has conocido la población y el campo, la producción artesanal y el comercio, la sociedad estamental, el absolutismo y las ideas ilustradas que cuestionaron el orden tradicional.</p>
+   <p><strong>Mateo:</strong> «¡Has llegado muy lejos! Pero las ideas no se quedan encerradas en los salones. Pronto cambiarán la economía, la sociedad y la política».</p>
+   <p>Tu siguiente destino será la Revolución industrial.</p>
    <button class="btn" onclick="showScreen('map')">Volver al mapa</button>
   </div>
  </main>
@@ -401,8 +402,6 @@ const parts=[
  }
  ]
 },
-
-/* PARTE IV: ABSOLUTISMO Y MONARQUÍA */
 {
  title:"Parte IV · Absolutismo y monarquía",
  subtitle:"El poder de los reyes y sus límites",
@@ -463,6 +462,91 @@ const parts=[
   explanation:"El Bill of Rights de 1689 sometió los poderes reales al Parlamento y consolidó el régimen parlamentario inglés."
  }
  ]
+},
+
+/* PARTE V: LA ILUSTRACIÓN */
+{
+ title:"Parte V · La Ilustración",
+ subtitle:"La razón y la crítica al Antiguo Régimen",
+ scenes:[
+ {
+  title:"El siglo de las luces",caption:"LA RAZÓN Y LA LIBERTAD",
+  image:"https://images.unsplash.com/photo-1507842217343-583bb7270b66?auto=format&fit=crop&w=1600&q=85",
+  avatar:"🕯️",speaker:"Immanuel Kant",role:"Filósofo ilustrado",
+  dialogue:"«¡Viajero del futuro! No aceptes una idea solo porque siempre se haya repetido. Atrévete a pensar por ti mismo. La razón puede ayudarnos a abandonar la ignorancia y las limitaciones que nos imponen la tradición, la superstición o la autoridad».",
+  extra:"Kant describió la Ilustración como la salida del ser humano de su minoría de edad. Su lema, Sapere aude, significa «atrévete a saber». Los ilustrados confiaban en la razón, la libertad, la educación y el conocimiento como instrumentos para mejorar la vida humana. La felicidad era uno de sus objetivos.",
+  note:"El pensamiento ilustrado defendía la razón frente a la tradición y la superstición, la autonomía del poder civil, la tolerancia religiosa, la educación y el progreso material.",
+  q:"¿Qué significa el lema de Kant «Sapere aude»?",
+  a:["Obedece siempre a la autoridad","Atrévete a saber y a pensar por ti mismo","Rechaza todo conocimiento científico","Acepta la tradición sin cuestionarla"],correct:1,
+  explanation:"Sapere aude se traduce como «atrévete a saber». Resume la invitación ilustrada a utilizar la propia razón."
+ },
+ {
+  title:"El encuentro con John Locke",caption:"LOS ORÍGENES DE LA ILUSTRACIÓN",
+  image:"https://images.unsplash.com/photo-1519682337058-a94d519337bc?auto=format&fit=crop&w=1600&q=85",
+  avatar:"📜",speaker:"John Locke",role:"Filósofo inglés",
+  dialogue:"«Mis ideas han contribuido a cuestionar el poder absoluto. El gobierno no debe convertirse en una autoridad tiránica. Si el poder se vuelve contrario a los derechos y al pacto que lo justifica, existe un derecho de rebelión frente a la tiranía».",
+  extra:"La Ilustración comenzó a desarrollarse entre 1680 y 1730 en Inglaterra y las Provincias Unidas. Después se difundió a Francia y a otras regiones europeas. Desde mediados del siglo XVIII se extendió por Europa, con Francia como uno de sus principales centros. Locke fue un precursor del liberalismo político: criticó el absolutismo, defendió el derecho de rebelión frente a la tiranía y distinguió entre poder legislativo y ejecutivo.",
+  note:"Locke criticó el absolutismo, defendió el pacto social y el derecho de rebelión frente a la tiranía. Diferenció el poder legislativo del ejecutivo.",
+  q:"¿Qué defendía John Locke frente a un gobierno tiránico?",
+  a:["El derecho de rebelión frente a la tiranía","La concentración de todos los poderes en el rey","La eliminación de toda representación política","La obediencia ilimitada al monarca"],correct:0,
+  explanation:"Locke criticó el absolutismo y defendió el derecho de rebelión frente a la tiranía."
+ },
+ {
+  title:"La Enciclopedia",caption:"EL CONOCIMIENTO AL ALCANCE DE TODOS",
+  image:"https://images.unsplash.com/photo-1509021436665-8f07dbf5bf1d?auto=format&fit=crop&w=1600&q=85",
+  avatar:"📚",speaker:"Denis Diderot",role:"Filósofo y director de la Enciclopedia",
+  dialogue:"«¡Bienvenido a nuestro proyecto! Queremos reunir el conocimiento y hacerlo circular. La ciencia, la técnica y la reflexión pueden transformar la sociedad. No pretendemos llenar estanterías sin más: queremos que las personas comprendan el mundo en el que viven».",
+  extra:"La Enciclopedia fue un proyecto colectivo de filósofos franceses dirigido por Diderot y d’Alembert. Su primer volumen apareció en 1751. Defendía la tolerancia, la modernización de la economía y el interés por la ciencia y la técnica. La obra principal terminó en 1772, con 28 volúmenes; los suplementos se publicaron hasta 1780.",
+  note:"La Enciclopedia fue dirigida por Diderot y d’Alembert. Su primer volumen se publicó en 1751 y difundió ideas ilustradas, científicas y técnicas.",
+  q:"¿Quiénes dirigieron la Enciclopedia?",
+  a:["Locke y Rousseau","Diderot y d’Alembert","Voltaire y Montesquieu","Kant y Luis XIV"],correct:1,
+  explanation:"La Enciclopedia fue dirigida por Denis Diderot y Jean le Rond d’Alembert."
+ },
+ {
+  title:"El salón de Montesquieu",caption:"LA DIVISIÓN DE PODERES",
+  image:"https://images.unsplash.com/photo-1577083552431-6e5fd01aa342?auto=format&fit=crop&w=1600&q=85",
+  avatar:"⚖️",speaker:"Montesquieu",role:"Filósofo y pensador político",
+  dialogue:"«Imagina un Estado en el que una sola persona haga las leyes, las ejecute y decida los juicios. ¿Qué impediría que abusara de su autoridad? Para evitarlo, los poderes deben estar separados y equilibrarse».",
+  extra:"Montesquieu defendió la división de poderes. El poder legislativo debía elaborar las leyes y corresponder al Parlamento; el ejecutivo debía gobernar y corresponder al rey; y el judicial debía ser independiente. La separación buscaba evitar la concentración del poder.",
+  note:"Montesquieu defendió la división entre poder legislativo, ejecutivo y judicial.",
+  q:"Según Montesquieu, ¿qué poder debía ser independiente?",
+  a:["El poder judicial","El poder del monarca absoluto","El poder de los gremios","El poder de la Iglesia"],correct:0,
+  explanation:"Montesquieu defendió que el poder judicial debía ser independiente, junto a la separación de los poderes legislativo y ejecutivo."
+ },
+ {
+  title:"La biblioteca de Voltaire",caption:"TOLERANCIA Y LIBERTAD DE PENSAMIENTO",
+  image:"https://images.unsplash.com/photo-1521587760476-6c12a4b040da?auto=format&fit=crop&w=1600&q=85",
+  avatar:"✒️",speaker:"Voltaire",role:"Escritor y filósofo ilustrado",
+  dialogue:"«No confundas la fe con el fanatismo ni la discusión con una amenaza. Una sociedad que persigue las ideas diferentes se condena a sí misma a la ignorancia. La tolerancia es imprescindible para convivir y pensar libremente».",
+  extra:"Voltaire criticó el fanatismo, la intolerancia y la superstición religiosa. Defendió la tolerancia y la libertad de pensamiento. Sus ideas contribuyeron a la crítica ilustrada de las instituciones y costumbres tradicionales.",
+  note:"Voltaire fue un defensor de la tolerancia y un crítico del fanatismo, la intolerancia y la superstición religiosa.",
+  q:"¿Qué posición defendía Voltaire?",
+  a:["La intolerancia hacia las ideas diferentes","El fanatismo religioso","La tolerancia y la crítica al fanatismo","La prohibición de la libertad de pensamiento"],correct:2,
+  explanation:"Voltaire defendió la tolerancia y combatió el fanatismo, la intolerancia y la superstición."
+ },
+ {
+  title:"El contrato social",caption:"ROUSSEAU Y LA SOBERANÍA POPULAR",
+  image:"https://images.unsplash.com/photo-1500530855697-b586d89ba3ee?auto=format&fit=crop&w=1600&q=85",
+  avatar:"🖋️",speaker:"Jean-Jacques Rousseau",role:"Filósofo ilustrado",
+  dialogue:"«La autoridad política no debería apoyarse simplemente en la fuerza o en el nacimiento. Pensemos en un pacto entre los miembros de la sociedad. La soberanía reside en el pueblo y la voluntad general debe orientar la vida colectiva».",
+  extra:"Rousseau desarrolló la idea del contrato social, la soberanía popular y la voluntad general. El contrato social explicaba la relación entre el pueblo y las instituciones políticas. Sus ideas cuestionaban los fundamentos tradicionales del poder y defendían que la legitimidad política debía relacionarse con la comunidad.",
+  note:"Rousseau defendió el contrato social, la soberanía popular y la voluntad general.",
+  q:"¿Qué idea política se asocia especialmente con Rousseau?",
+  a:["La soberanía popular y el contrato social","La monarquía absoluta sin límites","El derecho divino de los reyes","La defensa de los privilegios estamentales"],correct:0,
+  explanation:"Rousseau defendió el contrato social, la soberanía popular y la voluntad general."
+ },
+ {
+  title:"El último censor",caption:"EL ANTIGUO RÉGIMEN CONTRAATACA",
+  image:"https://images.unsplash.com/photo-1518709268805-4e9042af9f23?auto=format&fit=crop&w=1600&q=85",
+  avatar:"🛡️",speaker:"El censor real",role:"Defensor ficticio del Antiguo Régimen",
+  dialogue:"«¡Basta de libros y de filósofos! ¿Pretendes que cualquiera cuestione las costumbres, la autoridad y los privilegios? Responde a mis preguntas y demostrarás si has comprendido las ideas que tanto inquietan a esta corte».",
+  extra:"El censor representa a quienes se oponían a la difusión de las nuevas ideas. Para superar su desafío tendrás que distinguir las propuestas de los ilustrados y reconocer sus críticas al Antiguo Régimen.",
+  note:"La Ilustración cuestionó la tradición, la superstición, la intolerancia y las formas de autoridad que se oponían a la razón y a la libertad.",
+  q:"Verdadero o falso: la Ilustración defendía que la educación y la razón podían ayudar a emancipar intelectualmente a las personas.",
+  a:["Verdadero","Falso"],correct:0,
+  explanation:"Verdadero. Los ilustrados consideraban la razón y la educación instrumentos fundamentales para superar la ignorancia y las limitaciones intelectuales."
+ }
+ ]
 }
 ];
 
@@ -509,7 +593,7 @@ function renderMap(){
  const grid=$('mapGrid');
  if(!grid)return;
  grid.innerHTML='';
- const icons=['🌾','⚒️','🏛️','👑'];
+ const icons=['🌾','⚒️','🏛️','👑','💡'];
  parts.forEach((p,i)=>{
   const done=state.completed.includes(i);
   const unlocked=i===0||state.completed.includes(i-1);
@@ -521,7 +605,7 @@ function renderMap(){
  $('continueBtn').disabled=state.currentPart>=parts.length;
  $('mapMessage').textContent=state.currentPart<parts.length
   ?'Tu siguiente destino es: '+parts[state.currentPart].title
-  :'Has completado las cuatro primeras partes del tema. La siguiente será la Ilustración.';
+  :'¡Has completado el Tema 1! Tu próximo destino histórico será la Revolución industrial.';
 }
 
 function startPart(){
@@ -533,11 +617,12 @@ function startPart(){
 function renderScene(){
  const part=parts[state.currentPart];
  const scene=part.scenes[state.currentScene];
+ if(!part||!scene)return;
  answered=false;
  $('partEyebrow').textContent='Tema 1 · '+part.subtitle;
  $('partTitle').textContent=part.title;
  $('sceneCounter').textContent='Escena '+(state.currentScene+1)+' de '+part.scenes.length;
- $('progressBar').style.width=(state.currentScene/part.scenes.length*100)+'%';
+ $('progressBar').style.width=((state.currentScene+1)/part.scenes.length*100)+'%';
  $('sceneImage').style.backgroundImage=`url("${scene.image}")`;
  $('sceneCaption').textContent=scene.caption;
  $('speakerAvatar').textContent=scene.avatar;
@@ -547,13 +632,14 @@ function renderScene(){
  $('extraDialogue').textContent=scene.extra;
  $('bookNote').innerHTML='<b>EL LIBRO:</b> '+scene.note;
  $('questionText').textContent=scene.q;
+ $('challengeLabel').textContent=scene.a.length===2?'Desafío de verdadero o falso':'Pon a prueba tu conocimiento';
  $('answerList').innerHTML='';
  $('feedback').textContent='';
  $('nextButton').style.display='none';
  scene.a.forEach((answer,i)=>{
   const b=document.createElement('button');
   b.className='answer';
-  b.textContent=String.fromCharCode(65+i)+'. '+answer;
+  b.textContent=scene.a.length===2?answer:String.fromCharCode(65+i)+'. '+answer;
   b.onclick=()=>answerQuestion(i,b);
   $('answerList').appendChild(b);
  });
@@ -641,7 +727,7 @@ function renderDungeonQuestion(){
  q.a.forEach((a,i)=>{
   const b=document.createElement('button');
   b.className='answer';
-  b.textContent=String.fromCharCode(65+i)+'. '+a;
+  b.textContent=q.a.length===2?a:String.fromCharCode(65+i)+'. '+a;
   b.onclick=()=>answerDungeon(i,b);
   $('dungeonAnswers').appendChild(b);
  });
@@ -653,16 +739,16 @@ function answerDungeon(index,button){
  if(index===activeQuestion.correct){
   button.classList.add('correct');
   dungeonCorrect++;
-  $('dungeonFeedback').textContent='¡Bien! La cerradura empieza a ceder.';
+  $('dungeonFeedback').textContent='¡Bien! '+activeQuestion.explanation;
   if(dungeonCorrect>=3){
    $('dungeonFeedback').textContent='¡Has escapado! La puerta se abre.';
-   setTimeout(closeDungeon,1100);
-  }else setTimeout(renderDungeonQuestion,1000);
+   setTimeout(closeDungeon,1300);
+  }else setTimeout(renderDungeonQuestion,1500);
  }else{
   button.classList.add('wrong');
   $('dungeonFeedback').textContent='La respuesta no es correcta. La prueba vuelve a empezar.';
   dungeonCorrect=0;
-  setTimeout(renderDungeonQuestion,1200);
+  setTimeout(renderDungeonQuestion,1400);
  }
 }
 
@@ -677,6 +763,8 @@ function closeDungeon(){
 
 function showGameOver(){
  $('dungeonModal').classList.remove('show');
+ const old=$('gameOverModal');
+ if(old)old.remove();
  const modal=document.createElement('div');
  modal.className='modal show';
  modal.id='gameOverModal';
