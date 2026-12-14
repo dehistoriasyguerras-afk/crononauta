@@ -5,335 +5,434 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <meta name="theme-color" content="#0b141e">
+<meta name="description" content="CRONONAUTA. Juego educativo de Historia para 1.º de Bachillerato. Creado por DeHistoriasyGuerras.">
 <title>CRONONAUTA | DeHistoriasyGuerras</title>
 
 <style>
 :root {
-  --fondo:#0b141e;
-  --panel:#142333;
-  --dorado:#d8bd83;
-  --dorado-claro:#f2d99f;
-  --texto:#f3ead5;
-  --suave:#c9c4b8;
+  --bg: #0b141e;
+  --panel: #132131;
+  --gold: #d8bd83;
+  --gold-light: #f2d99f;
+  --text: #f3ead5;
+  --muted: #c9c4b8;
 }
 
-* { box-sizing:border-box; }
+* { box-sizing: border-box; }
 
 body {
-  margin:0;
-  min-width:280px;
-  min-height:100vh;
-  background:var(--fondo);
-  color:var(--texto);
-  font-family:Arial,Helvetica,sans-serif;
+  margin: 0;
+  min-height: 100vh;
+  background: var(--bg);
+  color: var(--text);
+  font-family: Arial, Helvetica, sans-serif;
 }
 
-.pantalla {
-  min-height:100vh;
-  min-height:100svh;
-  display:none;
-  align-items:center;
-  justify-content:center;
-  padding:18px;
+.screen {
+  display: none;
+  min-height: 100vh;
+  min-height: 100svh;
+  align-items: center;
+  justify-content: center;
+  padding: 18px;
   background:
-    radial-gradient(ellipse at 50% 35%,#26394b 0%,transparent 55%),
-    linear-gradient(135deg,#080d15,#111e2a 55%,#080d15);
+    radial-gradient(ellipse at 50% 35%, #26394b 0%, transparent 55%),
+    linear-gradient(135deg, #080d15, #111e2a 55%, #080d15);
 }
 
-.pantalla.activa { display:flex; }
+.screen.active { display: flex; }
 
-.marco {
-  width:100%;
-  max-width:1000px;
-  padding:clamp(35px,6vw,75px) clamp(18px,6vw,65px);
-  border:2px solid var(--dorado);
-  outline:1px solid rgba(216,189,131,.4);
-  outline-offset:-12px;
-  background:radial-gradient(ellipse at center,#172635,#0b141e 75%);
-  text-align:center;
+.frame {
+  width: 100%;
+  max-width: 1150px;
+  padding: clamp(25px, 5vw, 65px);
+  border: 2px solid var(--gold);
+  outline: 1px solid rgba(216,189,131,.4);
+  outline-offset: -11px;
+  background: radial-gradient(ellipse at center, #172635, #0b141e 78%);
+  text-align: center;
 }
 
-.sobretitulo {
-  color:var(--dorado);
-  font-size:clamp(11px,1.7vw,17px);
-  letter-spacing:4px;
-  line-height:1.8;
-  text-transform:uppercase;
+.brand {
+  color: var(--gold);
+  font-family: Georgia, serif;
+  font-size: 13px;
+  letter-spacing: 3px;
+  text-transform: uppercase;
 }
 
-h1 {
-  width:100%;
-  margin:30px auto 0;
-  color:var(--dorado-claro);
-  font-size:clamp(23px,8.5vw,100px);
-  font-weight:900;
-  letter-spacing:-.045em;
-  line-height:1.15;
-  white-space:nowrap;
+.logo {
+  margin: 25px auto 10px;
+  color: var(--gold-light);
+  font-family: Georgia, serif;
+  font-size: clamp(26px, 8.5vw, 82px);
+  line-height: 1.1;
+  letter-spacing: -.045em;
+  white-space: nowrap;
 }
 
-.subtitulo {
-  max-width:700px;
-  margin:20px auto 0;
-  font-size:clamp(16px,3vw,26px);
-  font-weight:600;
-  font-style:italic;
-  line-height:1.55;
+.subtitle {
+  color: var(--text);
+  font-family: Georgia, serif;
+  font-size: clamp(16px, 3vw, 24px);
+  font-style: italic;
+  line-height: 1.5;
 }
 
-.separador {
-  width:min(230px,45%);
-  height:4px;
-  margin:45px auto;
-  background:var(--dorado);
+.divider {
+  width: 125px;
+  height: 3px;
+  margin: 35px auto;
+  background: var(--gold);
 }
 
-.nivel {
-  width:100%;
-  max-width:620px;
-  margin:auto;
-  padding:20px 10px;
-  border:2px solid var(--dorado);
-  color:var(--dorado);
-  font-size:clamp(13px,2.4vw,21px);
-  font-weight:bold;
-  letter-spacing:2px;
-  line-height:1.7;
-  text-transform:uppercase;
+.level {
+  display: inline-block;
+  max-width: 100%;
+  padding: 15px 20px;
+  border: 1px solid var(--gold);
+  color: var(--gold);
+  font-size: 13px;
+  line-height: 1.6;
+  letter-spacing: 2px;
 }
 
-.boton {
-  display:inline-block;
-  border:1px solid var(--dorado);
-  border-radius:6px;
-  background:var(--dorado);
-  color:#101923;
-  padding:17px 30px;
-  margin-top:35px;
-  font-size:17px;
-  font-weight:800;
-  cursor:pointer;
-  transition:.2s;
+.description {
+  max-width: 680px;
+  margin: 25px auto;
+  color: var(--muted);
+  font-size: 16px;
+  line-height: 1.8;
 }
 
-.boton:hover {
-  background:transparent;
-  color:var(--dorado);
+.button {
+  padding: 15px 25px;
+  border: 1px solid var(--gold);
+  border-radius: 5px;
+  background: var(--gold);
+  color: #101923;
+  font-weight: bold;
+  font-size: 15px;
+  cursor: pointer;
+  transition: .2s;
 }
 
-.boton-secundario {
-  background:transparent;
-  color:var(--dorado);
+.button:hover {
+  background: transparent;
+  color: var(--gold);
 }
 
-.autor {
-  margin-top:45px;
-  padding-top:20px;
-  border-top:1px solid rgba(216,189,131,.65);
-  color:var(--dorado-claro);
-  font-size:clamp(11px,1.8vw,16px);
-  font-weight:bold;
-  letter-spacing:2px;
+.button.secondary {
+  background: transparent;
+  color: var(--gold);
 }
 
-/* PANTALLA DE PERSONAJE */
-
-.titulo-pantalla {
-  color:var(--dorado-claro);
-  font-size:clamp(27px,5vw,43px);
-  margin:0 0 12px;
+.button.secondary:hover {
+  background: var(--gold);
+  color: #101923;
 }
 
-.descripcion {
-  color:var(--suave);
-  line-height:1.6;
-  margin:0 auto 30px;
-  max-width:650px;
+.credit {
+  margin-top: 40px;
+  padding-top: 18px;
+  border-top: 1px solid rgba(216,189,131,.6);
+  color: var(--gold-light);
+  font-size: 12px;
+  font-weight: bold;
+  letter-spacing: 2px;
 }
 
-.formulario {
-  max-width:650px;
-  margin:auto;
-  text-align:left;
+/* CREADOR DE PERSONAJE */
+
+.creator-frame {
+  max-width: 1100px;
 }
 
-.etiqueta {
-  display:block;
-  color:var(--dorado);
-  font-weight:bold;
-  margin:22px 0 9px;
+.creator-header {
+  margin-bottom: 30px;
 }
 
-input, select {
-  display:block;
-  width:100%;
-  padding:15px;
-  border:1px solid #66717b;
-  border-radius:7px;
-  background:#101c29;
-  color:white;
-  font-size:16px;
-  outline:none;
+.creator-header h2 {
+  margin: 15px 0 8px;
+  color: var(--gold-light);
+  font-family: Georgia, serif;
+  font-size: clamp(27px, 5vw, 43px);
 }
 
-input:focus, select:focus {
-  border-color:var(--dorado);
-  box-shadow:0 0 0 2px rgba(216,189,131,.18);
+.creator-header p {
+  margin: 0;
+  color: var(--muted);
+  line-height: 1.6;
 }
 
-.opciones-sexo {
-  display:grid;
-  grid-template-columns:1fr 1fr;
-  gap:12px;
+.creator-grid {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) minmax(260px, .85fr);
+  gap: 30px;
+  align-items: stretch;
+  text-align: left;
 }
 
-.opcion-sexo {
-  padding:20px 10px;
-  border:1px solid #66717b;
-  border-radius:8px;
-  background:#101c29;
-  color:var(--texto);
-  font-size:17px;
-  cursor:pointer;
+.form-area {
+  min-width: 0;
 }
 
-.opcion-sexo.seleccionado {
-  border:2px solid var(--dorado);
-  background:#26384a;
-  color:var(--dorado-claro);
+.field-title {
+  display: block;
+  margin: 22px 0 12px;
+  color: var(--gold-light);
+  font-family: Georgia, serif;
+  font-size: 19px;
+  font-weight: bold;
 }
 
-.icono-sexo {
-  display:block;
-  font-size:36px;
-  margin-bottom:8px;
+.sex-options {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 12px;
 }
 
-.vista-personaje {
-  max-width:480px;
-  margin:30px auto 0;
-  padding:25px;
-  border:1px solid rgba(216,189,131,.7);
-  border-radius:10px;
-  background:rgba(20,35,51,.9);
-  text-align:center;
+.sex-button {
+  min-height: 68px;
+  padding: 14px;
+  border: 1px solid #536274;
+  border-radius: 7px;
+  background: #101b28;
+  color: var(--text);
+  font-size: 16px;
+  cursor: pointer;
 }
 
-.avatar {
-  font-size:75px;
-  margin-bottom:10px;
+.sex-button.selected {
+  border: 2px solid var(--gold);
+  background: #28384a;
+  color: var(--gold-light);
+  box-shadow: 0 0 12px rgba(216,189,131,.15);
 }
 
-.vista-personaje h3 {
-  color:var(--dorado-claro);
-  margin:8px 0;
-  font-size:22px;
+input {
+  display: block;
+  width: 100%;
+  margin: 9px 0;
+  padding: 15px;
+  border: 1px solid #657181;
+  border-radius: 6px;
+  background: #101b28;
+  color: white;
+  font-size: 16px;
 }
 
-.detalle-personaje {
-  color:var(--suave);
-  line-height:1.7;
+input:focus {
+  outline: 2px solid var(--gold);
+  border-color: var(--gold);
 }
 
-.mensaje {
-  min-height:24px;
-  margin-top:15px;
-  color:#f2bd8c;
-  text-align:center;
+.outfit-grid {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 10px;
 }
 
-.pie-pantalla {
-  margin-top:35px;
-  color:var(--dorado);
-  font-size:12px;
-  letter-spacing:1px;
+.outfit {
+  min-height: 82px;
+  padding: 12px 5px;
+  border: 1px solid #536274;
+  border-radius: 6px;
+  background: #101b28;
+  color: var(--text);
+  font-size: 12px;
+  cursor: pointer;
 }
 
-footer {
-  padding:22px 12px;
-  background:#080f17;
-  border-top:1px solid rgba(216,189,131,.3);
-  color:var(--suave);
-  text-align:center;
-  font-size:12px;
+.outfit .symbol {
+  display: block;
+  margin-bottom: 7px;
+  font-size: 22px;
 }
 
-@media(max-width:600px) {
-  .pantalla { padding:10px; }
+.outfit.selected {
+  border: 2px solid var(--gold);
+  background: #29394b;
+  color: var(--gold-light);
+}
 
-  .marco {
-    padding:38px 17px 28px;
-    outline-offset:-8px;
+.preview {
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  overflow: hidden;
+  min-width: 0;
+  border: 1px solid var(--gold);
+  border-radius: 10px;
+  background:
+    radial-gradient(circle at 50% 35%, #33475b, #101b28 70%);
+  text-align: center;
+}
+
+.preview-title {
+  padding: 16px 10px;
+  color: var(--gold-light);
+  font-family: Georgia, serif;
+  font-size: 17px;
+  font-weight: bold;
+  letter-spacing: 1px;
+  border-bottom: 1px solid rgba(216,189,131,.4);
+}
+
+.avatar-holder {
+  width: 100%;
+  max-width: 390px;
+  margin: 0 auto;
+  padding: 10px;
+}
+
+.avatar-holder svg {
+  display: block;
+  width: 100%;
+  height: auto;
+  max-height: 440px;
+}
+
+.person-info {
+  padding: 18px;
+  background: rgba(5,12,20,.75);
+  border-top: 1px solid rgba(216,189,131,.5);
+  line-height: 1.9;
+  overflow-wrap: anywhere;
+}
+
+.person-info strong {
+  color: var(--gold-light);
+}
+
+.actions {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: space-between;
+  gap: 12px;
+  margin-top: 28px;
+}
+
+.actions .button {
+  flex: 1 1 180px;
+}
+
+.feedback {
+  min-height: 24px;
+  margin-top: 12px;
+  color: #ffd39a;
+  text-align: center;
+  font-size: 14px;
+}
+
+.final-title {
+  color: var(--gold-light);
+  font-family: Georgia, serif;
+  font-size: clamp(27px, 5vw, 42px);
+}
+
+.final-card {
+  width: min(100%, 430px);
+  margin: 25px auto;
+  padding: 20px;
+  border: 1px solid var(--gold);
+  border-radius: 8px;
+  background: rgba(19,33,49,.9);
+}
+
+.final-card .avatar-holder {
+  max-width: 300px;
+}
+
+.final-name {
+  color: var(--gold-light);
+  font-size: 22px;
+  font-weight: bold;
+}
+
+.final-details {
+  color: var(--muted);
+  line-height: 1.9;
+  margin-top: 12px;
+}
+
+@media (max-width: 700px) {
+  .screen { padding: 10px; }
+
+  .frame {
+    padding: 35px 17px 25px;
+    outline-offset: -8px;
   }
 
-  .sobretitulo {
-    font-size:11px;
-    letter-spacing:2px;
+  .creator-grid {
+    grid-template-columns: 1fr;
+    gap: 22px;
   }
 
-  h1 {
-    font-size:clamp(22px,8.5vw,34px);
-    letter-spacing:-.06em;
+  .creator-header p {
+    font-size: 14px;
   }
 
-  .subtitulo { font-size:16px; }
+  .field-title { font-size: 17px; }
 
-  .separador { margin:30px auto; }
-
-  .nivel {
-    padding:14px 8px;
-    font-size:12px;
-    letter-spacing:1px;
+  .avatar-holder {
+    max-width: 300px;
   }
 
-  .boton {
-    width:100%;
-    padding:16px 10px;
-    font-size:15px;
-  }
+  .preview { order: 2; }
 
-  .autor {
-    font-size:11px;
-    letter-spacing:1px;
-    line-height:1.7;
-  }
+  .actions { flex-direction: column; }
 
-  .opcion-sexo { font-size:15px; }
+  .actions .button { width: 100%; }
+
+  .credit {
+    font-size: 11px;
+    letter-spacing: 1px;
+  }
 }
 
-@media(max-width:340px) {
-  h1 { font-size:22px; }
-  .opciones-sexo { gap:7px; }
+@media (max-width: 350px) {
+  .logo { font-size: 23px; }
+  .outfit-grid { gap: 5px; }
+  .outfit { font-size: 10px; }
 }
 </style>
 </head>
 
 <body>
 
-<!-- PANTALLA 1: PORTADA -->
+<!-- PORTADA -->
 
-<section class="pantalla activa" id="portada">
-  <div class="marco">
+<section class="screen active" id="home">
+  <div class="frame">
 
-    <p class="sobretitulo">Una aventura a través del tiempo</p>
+    <div class="brand">Una aventura a través del tiempo</div>
 
-    <h1>CRONONAUTA</h1>
+    <h1 class="logo">CRONONAUTA</h1>
 
-    <p class="subtitulo">
+    <p class="subtitle">
       Viaja por la Historia. Descubre sus secretos.
     </p>
 
-    <div class="separador"></div>
+    <div class="divider"></div>
 
-    <div class="nivel">
-      Juego educativo · 1.º de Bachillerato
+    <div class="level">
+      JUEGO EDUCATIVO · 1.º DE BACHILLERATO
     </div>
 
-    <button class="boton" onclick="mostrarPantalla('personaje')">
-      Descubre Crononauta
+    <p class="description">
+      La Historia está llena de acontecimientos, personajes
+      y misterios por descubrir. Viaja a otras épocas,
+      conoce a quienes vivieron sus acontecimientos
+      y resuelve enigmas utilizando tus conocimientos
+      de Historia del Mundo Contemporáneo.
+    </p>
+
+    <button class="button" onclick="showScreen('creator')">
+      COMENZAR AVENTURA
     </button>
 
-    <div class="autor">
+    <div class="credit">
       CREADO POR DEHISTORIASYGUERRAS
     </div>
 
@@ -341,140 +440,132 @@ footer {
 </section>
 
 
-<!-- PANTALLA 2: CREACIÓN DEL PERSONAJE -->
+<!-- CREACIÓN DEL PERSONAJE -->
 
-<section class="pantalla" id="personaje">
-  <div class="marco">
+<section class="screen" id="creator">
+  <div class="frame creator-frame">
 
-    <p class="sobretitulo">Tu historia comienza en el siglo XXI</p>
+    <header class="creator-header">
+      <div class="brand">Tu aventura comienza en el siglo XXI</div>
+      <h2>Crea tu personaje</h2>
+      <p>Elige tu identidad, escribe tu nombre y personaliza tu aspecto.</p>
+    </header>
 
-    <h2 class="titulo-pantalla">Crea tu personaje</h2>
+    <div class="creator-grid">
 
-    <p class="descripcion">
-      Antes de viajar al pasado, tendrás que identificarte.
-      Elige tu identidad y prepara tu vestimenta.
-    </p>
+      <div class="form-area">
 
-    <div class="formulario">
+        <label class="field-title">1. ¿Quién quieres ser?</label>
 
-      <label class="etiqueta">1. ¿Quién quieres ser?</label>
+        <div class="sex-options">
+          <button type="button" class="sex-button selected"
+            id="maleButton" onclick="setSex('male')">
+            Hombre
+          </button>
 
-      <div class="opciones-sexo">
+          <button type="button" class="sex-button"
+            id="femaleButton" onclick="setSex('female')">
+            Mujer
+          </button>
+        </div>
 
-        <button type="button"
-          class="opcion-sexo seleccionado"
-          id="hombre"
-          onclick="elegirSexo('hombre')">
-          <span class="icono-sexo">👨</span>
-          Hombre
-        </button>
+        <label class="field-title" for="firstName">
+          2. Nombre
+        </label>
 
-        <button type="button"
-          class="opcion-sexo"
-          id="mujer"
-          onclick="elegirSexo('mujer')">
-          <span class="icono-sexo">👩</span>
-          Mujer
-        </button>
+        <input id="firstName" type="text"
+          maxlength="30" placeholder="Tu nombre"
+          autocomplete="given-name">
+
+        <label class="field-title" for="surname">
+          Apellidos
+        </label>
+
+        <input id="surname" type="text"
+          maxlength="50" placeholder="Tus apellidos"
+          autocomplete="family-name">
+
+        <label class="field-title">3. Elige tu vestimenta</label>
+
+        <div class="outfit-grid">
+
+          <button type="button" class="outfit selected"
+            data-outfit="casual" onclick="setOutfit('casual')">
+            <span class="symbol">👕</span>
+            Casual
+          </button>
+
+          <button type="button" class="outfit"
+            data-outfit="elegante" onclick="setOutfit('elegante')">
+            <span class="symbol">👔</span>
+            Elegante
+          </button>
+
+          <button type="button" class="outfit"
+            data-outfit="deportiva" onclick="setOutfit('deportiva')">
+            <span class="symbol">🏃</span>
+            Deportiva
+          </button>
+
+          <button type="button" class="outfit"
+            data-outfit="urbana" onclick="setOutfit('urbana')">
+            <span class="symbol">🧥</span>
+            Urbana
+          </button>
+
+          <button type="button" class="outfit"
+            data-outfit="aventurera" onclick="setOutfit('aventurera')">
+            <span class="symbol">🎒</span>
+            Aventurera
+          </button>
+
+          <button type="button" class="outfit"
+            data-outfit="formal" onclick="setOutfit('formal')">
+            <span class="symbol">🤵</span>
+            Formal
+          </button>
+
+        </div>
+
+        <div class="feedback" id="feedback"></div>
 
       </div>
 
-      <label class="etiqueta" for="nombre">2. Nombre</label>
-      <input id="nombre" type="text"
-        placeholder="Escribe tu nombre"
-        maxlength="30"
-        autocomplete="given-name">
 
-      <label class="etiqueta" for="apellido">Apellidos</label>
-      <input id="apellido" type="text"
-        placeholder="Escribe tus apellidos"
-        maxlength="50"
-        autocomplete="family-name">
+      <!-- RETRATO DINÁMICO -->
 
-      <label class="etiqueta" for="vestimenta">
-        3. Elige tu vestimenta
-      </label>
+      <aside class="preview">
 
-      <select id="vestimenta" onchange="actualizarVista()">
-        <option value="Casual">Ropa casual del siglo XXI</option>
-        <option value="Elegante">Vestimenta elegante</option>
-        <option value="Deportiva">Ropa deportiva</option>
-        <option value="Urbana">Estilo urbano</option>
-        <option value="Aventurera">Ropa de aventura</option>
-        <option value="Formal">Traje formal</option>
-      </select>
+        <div class="preview-title">TU PERSONAJE</div>
+
+        <div class="avatar-holder" id="avatarPreview"></div>
+
+        <div class="person-info">
+          <div><strong>Nombre:</strong> <span id="previewName">Sin definir</span></div>
+          <div><strong>Identidad:</strong> <span id="previewSex">Hombre</span></div>
+          <div><strong>Vestimenta:</strong> <span id="previewOutfit">Casual</span></div>
+          <div><strong>Origen:</strong> Siglo XXI</div>
+        </div>
+
+      </aside>
 
     </div>
 
-    <!-- VISTA PREVIA -->
+    <div class="actions">
 
-    <div class="vista-personaje">
+      <button class="button secondary"
+        onclick="showScreen('home')">
+        VOLVER A LA PORTADA
+      </button>
 
-      <div class="avatar" id="avatar">👨</div>
-
-      <h3 id="nombreVista">Tu personaje</h3>
-
-      <div class="detalle-personaje">
-        <div id="sexoVista">Hombre del siglo XXI</div>
-        <div id="ropaVista">Vestimenta: Casual</div>
-        <div>Época de origen: Siglo XXI</div>
-      </div>
+      <button class="button"
+        onclick="confirmCharacter()">
+        CONFIRMAR PERSONAJE
+      </button>
 
     </div>
 
-    <div class="mensaje" id="mensaje"></div>
-
-    <button class="boton" onclick="crearPersonaje()">
-      Confirmar personaje
-    </button>
-
-    <br>
-
-    <button class="boton boton-secundario"
-      onclick="mostrarPantalla('portada')">
-      Volver a la portada
-    </button>
-
-    <div class="pie-pantalla">
-      CRONONAUTA · DEHISTORIASYGUERRAS
-    </div>
-
-  </div>
-</section>
-
-
-<!-- PANTALLA 3: PERSONAJE CREADO -->
-
-<section class="pantalla" id="confirmacion">
-  <div class="marco">
-
-    <p class="sobretitulo">Identidad confirmada</p>
-
-    <h2 class="titulo-pantalla">¡Ya eres Crononauta!</h2>
-
-    <div class="vista-personaje">
-      <div class="avatar" id="avatarFinal">👨</div>
-      <h3 id="nombreFinal"></h3>
-      <div class="detalle-personaje" id="datosFinales"></div>
-    </div>
-
-    <p class="descripcion" style="margin-top:30px">
-      Tu personaje está preparado.
-      Pronto comenzará su viaje por las grandes épocas de la Historia.
-    </p>
-
-    <button class="boton" onclick="alert('¡Próximamente comenzará tu aventura histórica!')">
-      Comenzar aventura
-    </button>
-
-    <br>
-
-    <button class="boton boton-secundario"
-      onclick="mostrarPantalla('personaje')">
-      Modificar personaje
-    </button>
-
-    <div class="autor">
+    <div class="credit">
       CREADO POR DEHISTORIASYGUERRAS
     </div>
 
@@ -482,87 +573,367 @@ footer {
 </section>
 
 
-<footer>
-  CRONONAUTA · Proyecto educativo de DeHistoriasyGuerras
-</footer>
+<!-- CONFIRMACIÓN -->
+
+<section class="screen" id="confirmation">
+  <div class="frame">
+
+    <div class="brand">Identidad confirmada</div>
+
+    <h2 class="final-title">¡Preparado para viajar!</h2>
+
+    <p class="description">
+      Tu personaje está listo para comenzar su aventura.
+    </p>
+
+    <div class="final-card">
+
+      <div class="avatar-holder" id="finalAvatar"></div>
+
+      <div class="final-name" id="finalName"></div>
+
+      <div class="final-details" id="finalDetails"></div>
+
+    </div>
+
+    <button class="button"
+      onclick="beginAdventure()">
+      CONTINUAR A TU AVENTURA
+    </button>
+
+    <br>
+
+    <button class="button secondary"
+      onclick="showScreen('creator')">
+      MODIFICAR PERSONAJE
+    </button>
+
+    <div class="credit">
+      CREADO POR DEHISTORIASYGUERRAS
+    </div>
+
+  </div>
+</section>
+
+
+<!-- PRÓLOGO -->
+
+<section class="screen" id="prologue">
+  <div class="frame">
+
+    <div class="brand">Año 2026 · Comienza la misión</div>
+
+    <h2 class="final-title">El misterio del tiempo</h2>
+
+    <div class="divider"></div>
+
+    <p class="description">
+      Un extraño dispositivo acaba de activarse.
+
+      Sus coordenadas apuntan a un mundo muy diferente
+      del que conoces. No sabes quién lo construyó ni
+      por qué puedes viajar a través del tiempo.
+
+      Pero hay algo que sí sabes: tu primera misión
+      está a punto de comenzar.
+    </p>
+
+    <div class="level">
+      CAPÍTULO 1 · EL ANTIGUO RÉGIMEN
+    </div>
+
+    <p class="subtitle" style="margin-top:20px">
+      Tu primer destino: el mundo anterior a las grandes revoluciones.
+    </p>
+
+    <button class="button"
+      onclick="alert('Aquí desarrollaremos la primera aventura histórica del Antiguo Régimen.')">
+      DESCUBRIR EL PASADO
+    </button>
+
+    <div class="credit">
+      CREADO POR DEHISTORIASYGUERRAS
+    </div>
+
+  </div>
+</section>
 
 
 <script>
-let sexoElegido = "hombre";
+let character = {
+  sex: "male",
+  outfit: "casual",
+  firstName: "",
+  surname: ""
+};
 
-function mostrarPantalla(id) {
-  document.querySelectorAll(".pantalla").forEach(p => {
-    p.classList.remove("activa");
+const outfits = {
+  casual: {
+    label: "Casual",
+    coat: "#344b67",
+    shirt: "#e5e0d3",
+    trousers: "#293342",
+    accent: "#b59a69"
+  },
+  elegante: {
+    label: "Elegante",
+    coat: "#202938",
+    shirt: "#f0e9d9",
+    trousers: "#171e29",
+    accent: "#b9995b"
+  },
+  deportiva: {
+    label: "Deportiva",
+    coat: "#17699a",
+    shirt: "#e5edf0",
+    trousers: "#182f49",
+    accent: "#f0f0ec"
+  },
+  urbana: {
+    label: "Urbana",
+    coat: "#414e59",
+    shirt: "#bdc5cc",
+    trousers: "#252d38",
+    accent: "#a9b5c1"
+  },
+  aventurera: {
+    label: "Aventurera",
+    coat: "#766044",
+    shirt: "#d0c0a0",
+    trousers: "#393c30",
+    accent: "#b99a61"
+  },
+  formal: {
+    label: "Formal",
+    coat: "#20283b",
+    shirt: "#f2eee4",
+    trousers: "#151b28",
+    accent: "#bd9853"
+  }
+};
+
+function showScreen(id) {
+  document.querySelectorAll(".screen").forEach(screen => {
+    screen.classList.remove("active");
   });
 
-  document.getElementById(id).classList.add("activa");
-
-  window.scrollTo({top:0, behavior:"smooth"});
+  document.getElementById(id).classList.add("active");
+  window.scrollTo({top: 0, behavior: "smooth"});
 }
 
-function elegirSexo(sexo) {
-  sexoElegido = sexo;
+function avatarSVG() {
+  const outfit = outfits[character.outfit];
 
-  document.getElementById("hombre")
-    .classList.toggle("seleccionado", sexo === "hombre");
+  const femaleHair = character.sex === "female";
 
-  document.getElementById("mujer")
-    .classList.toggle("seleccionado", sexo === "mujer");
+  const hair = femaleHair
+    ? `<path d="M92 150 C65 90 91 35 159 34 C230 34 250 95 226 185 L215 225 L190 188 L110 195 L85 225 Z" fill="#38251e"/>
+       <path d="M92 95 Q103 40 158 42 Q215 40 228 99 Q203 72 178 76 Q132 60 92 95" fill="#513328"/>`
+    : `<path d="M99 130 Q77 55 145 38 Q212 20 227 91 L220 132 Q194 86 166 82 Q128 102 99 130" fill="#39271f"/>
+       <path d="M100 92 Q119 45 166 46 Q204 42 220 92 Q183 75 153 89 Q120 100 100 92" fill="#503429"/>`;
 
-  actualizarVista();
+  let extra = "";
+
+  if (character.outfit === "elegante" || character.outfit === "formal") {
+    extra = `<path d="M145 218 L160 239 L175 218 L168 316 L153 316 Z" fill="${outfit.accent}"/>
+             <path d="M145 218 L160 239 L175 218" fill="none" stroke="#f1e7d5" stroke-width="5"/>`;
+  } else if (character.outfit === "deportiva") {
+    extra = `<path d="M83 263 L133 365 M237 263 L187 365" stroke="${outfit.accent}" stroke-width="8" opacity=".9"/>`;
+  } else if (character.outfit === "aventurera") {
+    extra = `<path d="M86 236 L125 220 L151 392" stroke="#30261b" stroke-width="15"/>
+             <path d="M214 236 L190 220 L166 392" stroke="#30261b" stroke-width="15"/>
+             <path d="M100 303 L123 300" stroke="${outfit.accent}" stroke-width="8"/>`;
+  } else if (character.outfit === "urbana") {
+    extra = `<path d="M92 250 L119 271 L112 384 M228 250 L201 271 L208 384" stroke="${outfit.accent}" stroke-width="5"/>`;
+  } else {
+    extra = `<path d="M112 235 L160 265 L208 235" fill="none" stroke="${outfit.accent}" stroke-width="5"/>`;
+  }
+
+  return `
+  <svg viewBox="0 0 320 440" role="img"
+       aria-label="Retrato ilustrado del personaje">
+    <defs>
+      <linearGradient id="skin" x1="0" x2="1" y1="0" y2="1">
+        <stop offset="0" stop-color="#f0c5a1"/>
+        <stop offset="1" stop-color="#b77e61"/>
+      </linearGradient>
+      <radialGradient id="halo">
+        <stop offset="0" stop-color="#d8bd83" stop-opacity=".3"/>
+        <stop offset="1" stop-color="#d8bd83" stop-opacity="0"/>
+      </radialGradient>
+    </defs>
+
+    <circle cx="160" cy="175" r="143" fill="url(#halo)"/>
+    <circle cx="160" cy="175" r="130"
+      fill="none" stroke="#d8bd83" stroke-width="2" opacity=".45"/>
+    <circle cx="160" cy="175" r="120"
+      fill="none" stroke="#d8bd83" stroke-width="1" opacity=".3"
+      stroke-dasharray="4 9"/>
+
+    <!-- Cuerpo -->
+    <path d="M52 440 L67 320 Q75 260 121 235
+             L140 220 L180 220 L199 235
+             Q245 260 253 320 L268 440 Z"
+      fill="${outfit.coat}"/>
+
+    <!-- Camiseta -->
+    <path d="M126 221 L160 255 L194 221
+             L211 440 L109 440 Z"
+      fill="${outfit.shirt}"/>
+
+    <!-- Brazos y chaqueta -->
+    <path d="M67 320 Q72 268 121 235 L141 250
+             L111 335 L105 440 L48 440 Z"
+      fill="${outfit.coat}"/>
+
+    <path d="M253 320 Q248 268 199 235 L179 250
+             L209 335 L215 440 L272 440 Z"
+      fill="${outfit.coat}"/>
+
+    <!-- Cuello -->
+    <rect x="139" y="188" width="42" height="52"
+      rx="13" fill="url(#skin)"/>
+
+    <!-- Cabeza -->
+    <ellipse cx="160" cy="137" rx="60" ry="76"
+      fill="url(#skin)"/>
+
+    <!-- Orejas -->
+    <ellipse cx="100" cy="144" rx="10" ry="18"
+      fill="#d39a7b"/>
+    <ellipse cx="220" cy="144" rx="10" ry="18"
+      fill="#d39a7b"/>
+
+    <!-- Pelo -->
+    ${hair}
+
+    <!-- Ojos -->
+    <ellipse cx="137" cy="139" rx="4" ry="3" fill="#29221e"/>
+    <ellipse cx="183" cy="139" rx="4" ry="3" fill="#29221e"/>
+
+    <!-- Cejas -->
+    <path d="M125 126 Q137 119 148 126"
+      stroke="#493027" stroke-width="4" fill="none"/>
+    <path d="M172 126 Q184 119 196 126"
+      stroke="#493027" stroke-width="4" fill="none"/>
+
+    <!-- Nariz y boca -->
+    <path d="M160 140 L154 165 L164 168"
+      stroke="#a66f57" stroke-width="3" fill="none"/>
+    <path d="M143 183 Q160 194 177 183"
+      stroke="#8e5249" stroke-width="3" fill="none"/>
+
+    <!-- Detalles de vestimenta -->
+    <path d="M140 250 L160 266 L180 250"
+      stroke="${outfit.accent}" stroke-width="4" fill="none"/>
+
+    ${extra}
+
+    <!-- Cierre central -->
+    <path d="M160 266 L160 432"
+      stroke="${outfit.accent}" stroke-width="2" opacity=".8"/>
+
+    <!-- Botones -->
+    <circle cx="160" cy="297" r="3" fill="${outfit.accent}"/>
+    <circle cx="160" cy="325" r="3" fill="${outfit.accent}"/>
+    <circle cx="160" cy="353" r="3" fill="${outfit.accent}"/>
+  </svg>`;
 }
 
-function obtenerAvatar() {
-  return sexoElegido === "hombre" ? "👨" : "👩";
+function renderAvatar(containerId) {
+  document.getElementById(containerId).innerHTML = avatarSVG();
 }
 
-function actualizarVista() {
-  const nombre = document.getElementById("nombre").value.trim();
-  const apellido = document.getElementById("apellido").value.trim();
-  const ropa = document.getElementById("vestimenta").value;
+function setSex(sex) {
+  character.sex = sex;
 
-  document.getElementById("avatar").textContent = obtenerAvatar();
+  document.getElementById("maleButton")
+    .classList.toggle("selected", sex === "male");
 
-  document.getElementById("nombreVista").textContent =
-    (nombre || apellido) ? (nombre + " " + apellido).trim() : "Tu personaje";
+  document.getElementById("femaleButton")
+    .classList.toggle("selected", sex === "female");
 
-  document.getElementById("sexoVista").textContent =
-    (sexoElegido === "hombre" ? "Hombre" : "Mujer") + " del siglo XXI";
-
-  document.getElementById("ropaVista").textContent =
-    "Vestimenta: " + ropa;
+  updatePreview();
 }
 
-document.getElementById("nombre").addEventListener("input", actualizarVista);
-document.getElementById("apellido").addEventListener("input", actualizarVista);
+function setOutfit(outfit) {
+  character.outfit = outfit;
 
-function crearPersonaje() {
-  const nombre = document.getElementById("nombre").value.trim();
-  const apellido = document.getElementById("apellido").value.trim();
-  const ropa = document.getElementById("vestimenta").value;
+  document.querySelectorAll(".outfit").forEach(button => {
+    button.classList.toggle(
+      "selected",
+      button.dataset.outfit === outfit
+    );
+  });
 
-  const mensaje = document.getElementById("mensaje");
+  updatePreview();
+}
 
-  if (!nombre || !apellido) {
-    mensaje.textContent = "Escribe tu nombre y tus apellidos para continuar.";
+function updatePreview() {
+  character.firstName =
+    document.getElementById("firstName").value.trim();
+
+  character.surname =
+    document.getElementById("surname").value.trim();
+
+  renderAvatar("avatarPreview");
+
+  const fullName = (character.firstName + " " + character.surname).trim();
+
+  document.getElementById("previewName").textContent =
+    fullName || "Sin definir";
+
+  document.getElementById("previewSex").textContent =
+    character.sex === "male" ? "Hombre" : "Mujer";
+
+  document.getElementById("previewOutfit").textContent =
+    outfits[character.outfit].label;
+}
+
+document.getElementById("firstName")
+  .addEventListener("input", updatePreview);
+
+document.getElementById("surname")
+  .addEventListener("input", updatePreview);
+
+function confirmCharacter() {
+  updatePreview();
+
+  if (!character.firstName || !character.surname) {
+    document.getElementById("feedback").textContent =
+      "Escribe tu nombre y tus apellidos para continuar.";
     return;
   }
 
-  mensaje.textContent = "";
+  document.getElementById("feedback").textContent = "";
 
-  document.getElementById("avatarFinal").textContent = obtenerAvatar();
-  document.getElementById("nombreFinal").textContent =
-    nombre + " " + apellido;
+  const fullName =
+    character.firstName + " " + character.surname;
 
-  document.getElementById("datosFinales").innerHTML =
-    (sexoElegido === "hombre" ? "Hombre" : "Mujer") +
-    " del siglo XXI<br>Vestimenta: " + ropa +
+  document.getElementById("finalName").textContent = fullName;
+
+  document.getElementById("finalDetails").innerHTML =
+    (character.sex === "male" ? "Hombre" : "Mujer") +
+    " del siglo XXI<br>Vestimenta: " +
+    outfits[character.outfit].label +
     "<br>Época de origen: Siglo XXI";
 
-  mostrarPantalla("confirmacion");
+  renderAvatar("finalAvatar");
+
+  try {
+    localStorage.setItem("crononauta-personaje", JSON.stringify(character));
+  } catch (error) {
+    // El juego seguirá funcionando aunque el navegador bloquee el guardado.
+  }
+
+  showScreen("confirmation");
 }
 
-actualizarVista();
+function beginAdventure() {
+  showScreen("prologue");
+}
+
+updatePreview();
 </script>
 
 </body>
