@@ -1,4 +1,3 @@
-
 <!DOCTYPE html>
 <html lang="es">
 <head>
@@ -207,11 +206,11 @@ main{max-width:1050px;margin:auto;padding:25px 17px 60px}
  <main>
   <div class="scene-image" style="background-image:url('https://images.unsplash.com/photo-1579783901586-d88db74b4fe4?auto=format&fit=crop&w=1600&q=85')"><div class="image-caption">EL VIAJE CONTINÚA</div></div>
   <div class="story-card end-card">
-   <div class="eyebrow">Fin de la tercera etapa</div>
-   <h2>Has comprendido la sociedad del Antiguo Régimen</h2>
-   <p>Has conocido a nobles, clérigos, burgueses, artesanos y campesinos. Has descubierto que la sociedad no estaba organizada en condiciones de igualdad.</p>
-   <p><strong>Mateo:</strong> «¡Vaya! Ya sabes más de este mundo que muchos que viven en él. Pero no te confíes: todavía quedan secretos por descubrir».</p>
-   <p>La siguiente etapa de tu viaje te espera.</p>
+   <div class="eyebrow">Fin de la cuarta etapa</div>
+   <h2>Has descubierto cómo funcionaba la monarquía absoluta</h2>
+   <p>Has conocido los límites del poder real, la práctica del gobierno, el despotismo ilustrado y los primeros regímenes parlamentarios.</p>
+   <p><strong>Mateo:</strong> «¡Vaya! Ya sabes más de este mundo que muchos que viven en él. Pero todavía nos queda una gran pregunta: ¿qué ocurre cuando las personas empiezan a cuestionar las ideas de siempre?».</p>
+   <p>La Ilustración será tu siguiente destino.</p>
    <button class="btn" onclick="showScreen('map')">Volver al mapa</button>
   </div>
  </main>
@@ -401,6 +400,69 @@ const parts=[
   explanation:"La posición estamental condicionaba los derechos y las obligaciones fiscales. No todos los grupos estaban sometidos a las mismas condiciones."
  }
  ]
+},
+
+/* PARTE IV: ABSOLUTISMO Y MONARQUÍA */
+{
+ title:"Parte IV · Absolutismo y monarquía",
+ subtitle:"El poder de los reyes y sus límites",
+ scenes:[
+ {
+  title:"La corte del Rey Sol",caption:"LA MONARQUÍA ABSOLUTA",
+  image:"https://images.unsplash.com/photo-1590490360182-c33d57733427?auto=format&fit=crop&w=1600&q=85",
+  avatar:"👑",speaker:"Marqués de Valcourt",role:"Consejero de la corte francesa",
+  dialogue:"«¡Bienvenido a Versalles! Aquí todo gira en torno a Su Majestad. El rey dirige el Estado, gobierna y manda sobre sus ejércitos. ¿Quién podría estar por encima de él? En Francia, el ejemplo de Luis XIV ha marcado el camino de las monarquías absolutas».",
+  extra:"El marqués te muestra los retratos del monarca. Explica que la monarquía fue la forma de gobierno dominante en Europa desde el siglo XVI hasta finales del XVIII. Desde mediados del siglo XVII se extendió el modelo absolutista, que atribuía al rey todos los poderes del Estado.",
+  note:"La monarquía absoluta sostenía que el rey concentraba todos los poderes del Estado y no debía estar sometido a limitaciones políticas.",
+  q:"¿Qué defendía la teoría de la monarquía absoluta?",
+  a:["Que el poder debía repartirse entre todos los ciudadanos","Que el rey concentraba todos los poderes del Estado","Que los parlamentos elegían siempre al monarca","Que la Iglesia gobernaba todos los territorios"],correct:1,
+  explanation:"La teoría absolutista atribuía al monarca la concentración de todos los poderes del Estado."
+ },
+ {
+  title:"El poder no es ilimitado",caption:"LOS LÍMITES DEL ABSOLUTISMO",
+  image:"https://images.unsplash.com/photo-1566127992631-137a642a90f4?auto=format&fit=crop&w=1600&q=85",
+  avatar:"📜",speaker:"Étienne",role:"Jurista de la administración real",
+  dialogue:"«La teoría es una cosa y gobernar un reino es otra. Su Majestad puede dictar órdenes, pero ¿cómo hará que se cumplan en cada aldea, señorío y provincia? Los poderes locales, los grandes señores y las asambleas pueden oponer resistencia. ¡Un decreto no se convierte en realidad por llevar un sello real!».",
+  extra:"Los reyes tenían dificultades para controlar territorios extensos. La falta de funcionarios suficientes y cualificados limitaba la eficacia del gobierno. Además, los poderes locales y las asambleas representativas podían frenar determinadas decisiones. Estas asambleas no eran democráticas: representaban a los grupos poderosos, como nobleza, clero y alta burguesía.",
+  note:"El poder absoluto tenía límites prácticos: resistencia de poderes locales, dificultades administrativas y necesidad de contar con la aprobación de ciertas asambleas para leyes e impuestos.",
+  q:"¿Cuál era uno de los límites prácticos del poder de los monarcas absolutos?",
+  a:["La inexistencia de ejércitos","La resistencia de poderes locales y la dificultad de controlar territorios extensos","La elección democrática de todos los funcionarios","La desaparición de la nobleza"],correct:1,
+  explanation:"La resistencia de poderes locales, las limitaciones administrativas y la influencia de las asambleas reducían la capacidad real de los monarcas."
+ },
+ {
+  title:"Gobernar un reino enorme",caption:"LA PRÁCTICA DEL GOBIERNO",
+  image:"https://images.unsplash.com/photo-1511818966892-d7d671e672a2?auto=format&fit=crop&w=1600&q=85",
+  avatar:"🗺️",speaker:"Don Álvaro",role:"Funcionario de la Corona",
+  dialogue:"«Un rey no puede estar en todas partes al mismo tiempo. Por eso se nombran intendentes, gobernadores y otros funcionarios. Pero no creas que todo es tan sencillo: muchos señores conservan sus derechos, los gremios mantienen sus normas y hay cargos que se compran o pasan de padres a hijos».",
+  extra:"Las monarquías ampliaron su control territorial creando funcionarios para actuar en las localidades. En Francia destacaron los intendentes; en las ciudades españolas, alcaldes y regidores; y en las provincias, gobernadores. A cambio de cooperación, los monarcas mantuvieron parte de la autonomía de los poderes tradicionales. La nobleza y el clero conservaron privilegios fiscales, por lo que buena parte de la carga recaía sobre el pueblo llano. La justicia también seguía dispersa: los señores jurisdiccionales podían administrarla en sus dominios.",
+  note:"La práctica del absolutismo combinaba la ampliación del control real con acuerdos y concesiones a nobles, autoridades locales, gremios, Iglesia y otros poderes.",
+  q:"¿Qué función cumplían los intendentes y otros funcionarios reales?",
+  a:["Sustituir al rey como soberanos independientes","Extender el control de la monarquía sobre el territorio y la administración","Eliminar todos los impuestos","Representar exclusivamente a los campesinos"],correct:1,
+  explanation:"Los nuevos funcionarios ayudaban a la Corona a reforzar su presencia y su control administrativo en las distintas partes del reino."
+ },
+ {
+  title:"El rey reformador",caption:"EL DESPOTISMO ILUSTRADO",
+  image:"https://images.unsplash.com/photo-1577083552431-6e5fd01aa342?auto=format&fit=crop&w=1600&q=85",
+  avatar:"🕯️",speaker:"Conde de Montreuil",role:"Consejero de un monarca reformista",
+  dialogue:"«Los tiempos cambian. Algunos monarcas desean mejorar la economía, impulsar la educación, apoyar la ciencia y hacer más eficaz la administración. Pero no confundáis las reformas con una revolución: el rey seguirá gobernando y los fundamentos de la sociedad permanecerán».",
+  extra:"Durante el siglo XVIII, numerosos monarcas impulsaron reformas inspiradas en la Ilustración. Estas medidas reforzaron el Estado, centralizaron la administración, profesionalizaron el ejército y favorecieron la economía, la ciencia y la educación. Sin embargo, no transformaron las bases del Antiguo Régimen: se mantuvieron la sociedad estamental y el régimen señorial.",
+  note:"El despotismo ilustrado impulsó reformas desde la monarquía, pero sin modificar las bases sociales y políticas del Antiguo Régimen.",
+  q:"¿Qué afirmación describe mejor el despotismo ilustrado?",
+  a:["El monarca renunciaba al poder y establecía una democracia","Se impulsaban reformas, pero se mantenían la sociedad estamental y el régimen señorial","Se abolían todos los privilegios de inmediato","Se eliminaba la administración del Estado"],correct:1,
+  explanation:"Los monarcas ilustrados promovieron reformas para mejorar el Estado y la economía, pero no alteraron las bases del Antiguo Régimen."
+ },
+ {
+  title:"La sala del Parlamento",caption:"LOS REGÍMENES PARLAMENTARIOS",
+  image:"https://images.unsplash.com/photo-1529107386315-e1a2ed48a620?auto=format&fit=crop&w=1600&q=85",
+  avatar:"⚖️",speaker:"William",role:"Miembro del Parlamento inglés",
+  dialogue:"«No todos los reinos siguen el mismo camino. En Inglaterra, el Parlamento se enfrentó a los intentos de los reyes de gobernar de forma absolutista. Hubo dos revoluciones: una terminó con la ejecución de Carlos I en 1649; otra provocó la destitución y el exilio de Jacobo II en 1688. Después, Guillermo III aceptó la Declaración de Derechos de 1689».",
+  extra:"La Declaración de Derechos o Bill of Rights sometió los poderes reales al Parlamento. En las Provincias Unidas, la rebelión contra el dominio español dio lugar a una república de siete provincias. Cada una tenía su Parlamento y todas se reunían en los Estados Generales para tomar decisiones comunes. Estos modelos permitieron la participación política de sectores de las clases medias, aunque no eran democracias como las actuales.",
+  note:"En Inglaterra, el Bill of Rights de 1689 limitó los poderes del rey y reforzó al Parlamento. Las Provincias Unidas organizaron una república formada por siete provincias.",
+  q:"¿Qué estableció la Declaración de Derechos inglesa de 1689?",
+  a:["La autoridad ilimitada del monarca","La subordinación del Parlamento al ejército","La limitación de los poderes reales y el fortalecimiento del Parlamento","La desaparición de todas las instituciones representativas"],correct:2,
+  explanation:"El Bill of Rights de 1689 sometió los poderes reales al Parlamento y consolidó el régimen parlamentario inglés."
+ }
+ ]
 }
 ];
 
@@ -447,7 +509,7 @@ function renderMap(){
  const grid=$('mapGrid');
  if(!grid)return;
  grid.innerHTML='';
- const icons=['🌾','⚒️','🏛️'];
+ const icons=['🌾','⚒️','🏛️','👑'];
  parts.forEach((p,i)=>{
   const done=state.completed.includes(i);
   const unlocked=i===0||state.completed.includes(i-1);
@@ -457,7 +519,9 @@ function renderMap(){
   grid.appendChild(div);
  });
  $('continueBtn').disabled=state.currentPart>=parts.length;
- $('mapMessage').textContent=state.currentPart<parts.length?'Tu siguiente destino es: '+parts[state.currentPart].title:'Has completado las tres primeras partes del tema.';
+ $('mapMessage').textContent=state.currentPart<parts.length
+  ?'Tu siguiente destino es: '+parts[state.currentPart].title
+  :'Has completado las cuatro primeras partes del tema. La siguiente será la Ilustración.';
 }
 
 function startPart(){
