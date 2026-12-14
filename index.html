@@ -2,420 +2,568 @@
 <!DOCTYPE html>
 <html lang="es">
 <head>
-  <meta charset="UTF-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <meta name="theme-color" content="#0b141e">
-  <meta name="description" content="CRONONAUTA: aventura histórica educativa para 1.º de Bachillerato. Creado por DeHistoriasyGuerras.">
-
-  <title>CRONONAUTA | DeHistoriasyGuerras</title>
-
-  <style>
-    :root {
-      --fondo: #0b141e;
-      --fondo-claro: #172635;
-      --dorado: #d8bd83;
-      --dorado-claro: #f2d99f;
-      --texto: #f3ead5;
-      --texto-suave: #c9c4b8;
-    }
-
-    * {
-      box-sizing: border-box;
-    }
-
-    html {
-      scroll-behavior: smooth;
-    }
-
-    body {
-      margin: 0;
-      min-width: 280px;
-      min-height: 100vh;
-      min-height: 100svh;
-      background: var(--fondo);
-      color: var(--texto);
-      font-family: Arial, Helvetica, sans-serif;
-    }
-
-    /* PORTADA */
-
-    .portada {
-      min-height: 100vh;
-      min-height: 100svh;
-      display: flex;
-      align-items: center;
-      justify-content: center;
-      padding: clamp(12px, 3vw, 35px);
-      background:
-        radial-gradient(
-          ellipse at 50% 35%,
-          #26394b 0%,
-          transparent 55%
-        ),
-        linear-gradient(
-          135deg,
-          #080d15,
-          #111e2a 55%,
-          #080d15
-        );
-    }
-
-    /* MARCO PRINCIPAL */
-
-    .marco {
-      width: 100%;
-      max-width: 1100px;
-      min-height: 680px;
-      padding: clamp(30px, 7vw, 85px) clamp(18px, 6vw, 75px);
-      border: 2px solid var(--dorado);
-      outline: 1px solid rgba(216, 189, 131, 0.4);
-      outline-offset: -12px;
-
-      background:
-        radial-gradient(
-          ellipse at center,
-          #172635 0%,
-          #0b141e 75%
-        );
-
-      display: flex;
-      flex-direction: column;
-      align-items: center;
-      justify-content: center;
-      text-align: center;
-    }
-
-    /* TEXTO SUPERIOR */
-
-    .sobretitulo {
-      color: var(--dorado);
-      font-size: clamp(11px, 1.7vw, 17px);
-      letter-spacing: clamp(2px, 0.35vw, 5px);
-      line-height: 1.8;
-      text-transform: uppercase;
-      max-width: 650px;
-      margin-bottom: clamp(25px, 5vw, 55px);
-    }
-
-    /* TÍTULO: SIEMPRE EN UNA SOLA LÍNEA */
-
-    h1 {
-      width: 100%;
-      max-width: 100%;
-      margin: 0 auto;
-
-      color: var(--dorado-claro);
-
-      font-size: clamp(23px, 8.5vw, 104px);
-      font-weight: 900;
-      line-height: 1.15;
-      letter-spacing: -0.045em;
-
-      white-space: nowrap;
-      word-break: keep-all;
-      overflow-wrap: normal;
-
-      text-align: center;
-      text-shadow: 0 5px 25px rgba(0, 0, 0, 0.45);
-    }
-
-    /* SUBTÍTULO */
-
-    .subtitulo {
-      max-width: 700px;
-      margin: clamp(16px, 3vw, 30px) auto 0;
-
-      color: var(--texto);
-      font-size: clamp(16px, 3vw, 27px);
-      font-weight: 600;
-      font-style: italic;
-      line-height: 1.55;
-    }
-
-    /* SEPARADOR */
-
-    .separador {
-      width: min(230px, 45%);
-      height: 4px;
-      margin: clamp(30px, 6vw, 60px) auto;
-      background: var(--dorado);
-    }
-
-    /* NIVEL EDUCATIVO */
-
-    .nivel {
-      width: 100%;
-      max-width: 620px;
-      padding: clamp(15px, 3vw, 26px) 12px;
-
-      border: 2px solid rgba(216, 189, 131, 0.8);
-
-      color: var(--dorado);
-      font-size: clamp(13px, 2.4vw, 21px);
-      font-weight: 600;
-      letter-spacing: clamp(1px, 0.2vw, 3px);
-      line-height: 1.7;
-      text-transform: uppercase;
-    }
-
-    /* BOTÓN */
-
-    .boton {
-      display: inline-block;
-      width: auto;
-      max-width: 100%;
-
-      margin-top: clamp(30px, 5vw, 55px);
-      padding: 18px 35px;
-
-      border: 1px solid var(--dorado);
-      border-radius: 5px;
-
-      background: var(--dorado);
-      color: #101923;
-
-      font-size: clamp(14px, 2vw, 20px);
-      font-weight: 800;
-      text-decoration: none;
-      text-align: center;
-
-      transition: background 0.25s, color 0.25s,
-                  transform 0.25s;
-    }
-
-    .boton:hover {
-      background: transparent;
-      color: var(--dorado);
-      transform: translateY(-2px);
-    }
-
-    .boton:focus-visible {
-      outline: 3px solid white;
-      outline-offset: 4px;
-    }
-
-    /* AUTORÍA */
-
-    .autor {
-      width: 100%;
-      margin-top: clamp(35px, 6vw, 65px);
-      padding-top: 20px;
-
-      border-top: 1px solid rgba(216, 189, 131, 0.65);
-
-      color: var(--dorado-claro);
-      font-size: clamp(12px, 1.8vw, 16px);
-      font-weight: bold;
-      letter-spacing: clamp(1px, 0.2vw, 2px);
-      text-align: center;
-    }
-
-    /* PRESENTACIÓN */
-
-    .contenido {
-      width: min(100% - 40px, 900px);
-      margin: 0 auto;
-      padding: 70px 0 85px;
-      text-align: center;
-    }
-
-    .contenido h2 {
-      margin-bottom: 20px;
-      color: var(--dorado);
-      font-size: clamp(23px, 4vw, 38px);
-      line-height: 1.3;
-    }
-
-    .contenido p {
-      max-width: 750px;
-      margin: 0 auto;
-      color: var(--texto-suave);
-      font-size: clamp(15px, 2vw, 19px);
-      line-height: 1.8;
-    }
-
-    /* PIE DE PÁGINA */
-
-    footer {
-      padding: 25px 15px;
-      border-top: 1px solid rgba(216, 189, 131, 0.35);
-      background: #080f17;
-      text-align: center;
-    }
-
-    footer p {
-      color: var(--texto-suave);
-      font-size: 13px;
-    }
-
-    /* TABLETAS */
-
-    @media (min-width: 601px) and (max-width: 950px) {
-      .marco {
-        min-height: 720px;
-      }
-
-      h1 {
-        font-size: clamp(55px, 8.5vw, 78px);
-      }
-    }
-
-    /* MÓVILES */
-
-    @media (max-width: 600px) {
-      .portada {
-        padding: 10px;
-      }
-
-      .marco {
-        min-height: 0;
-        padding: 45px 17px 30px;
-        outline-offset: -8px;
-      }
-
-      .sobretitulo {
-        max-width: 300px;
-        margin-bottom: 30px;
-        font-size: 11px;
-        letter-spacing: 2px;
-      }
-
-      h1 {
-        font-size: clamp(23px, 8.5vw, 34px);
-        letter-spacing: -0.045em;
-      }
-
-      .subtitulo {
-        margin-top: 18px;
-        font-size: clamp(15px, 4vw, 19px);
-      }
-
-      .separador {
-        height: 3px;
-        margin: 30px auto;
-      }
-
-      .nivel {
-        padding: 15px 8px;
-        font-size: 13px;
-        letter-spacing: 1px;
-        line-height: 1.7;
-      }
-
-      .boton {
-        width: 100%;
-        padding: 16px 10px;
-        margin-top: 28px;
-        font-size: 15px;
-      }
-
-      .autor {
-        margin-top: 35px;
-        padding-top: 18px;
-        font-size: 12px;
-        letter-spacing: 1px;
-        line-height: 1.7;
-      }
-
-      .contenido {
-        padding: 45px 0 55px;
-      }
-    }
-
-    /* MÓVILES MUY ESTRECHOS */
-
-    @media (max-width: 340px) {
-      .marco {
-        padding-left: 13px;
-        padding-right: 13px;
-      }
-
-      h1 {
-        font-size: 22px;
-        letter-spacing: -0.06em;
-      }
-
-      .nivel {
-        font-size: 11px;
-      }
-
-      .autor {
-        font-size: 11px;
-      }
-    }
-
-    @media (prefers-reduced-motion: reduce) {
-      html {
-        scroll-behavior: auto;
-      }
-
-      .boton {
-        transition: none;
-      }
-    }
-  </style>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="theme-color" content="#0b141e">
+<title>CRONONAUTA | DeHistoriasyGuerras</title>
+
+<style>
+:root {
+  --fondo:#0b141e;
+  --panel:#142333;
+  --dorado:#d8bd83;
+  --dorado-claro:#f2d99f;
+  --texto:#f3ead5;
+  --suave:#c9c4b8;
+}
+
+* { box-sizing:border-box; }
+
+body {
+  margin:0;
+  min-width:280px;
+  min-height:100vh;
+  background:var(--fondo);
+  color:var(--texto);
+  font-family:Arial,Helvetica,sans-serif;
+}
+
+.pantalla {
+  min-height:100vh;
+  min-height:100svh;
+  display:none;
+  align-items:center;
+  justify-content:center;
+  padding:18px;
+  background:
+    radial-gradient(ellipse at 50% 35%,#26394b 0%,transparent 55%),
+    linear-gradient(135deg,#080d15,#111e2a 55%,#080d15);
+}
+
+.pantalla.activa { display:flex; }
+
+.marco {
+  width:100%;
+  max-width:1000px;
+  padding:clamp(35px,6vw,75px) clamp(18px,6vw,65px);
+  border:2px solid var(--dorado);
+  outline:1px solid rgba(216,189,131,.4);
+  outline-offset:-12px;
+  background:radial-gradient(ellipse at center,#172635,#0b141e 75%);
+  text-align:center;
+}
+
+.sobretitulo {
+  color:var(--dorado);
+  font-size:clamp(11px,1.7vw,17px);
+  letter-spacing:4px;
+  line-height:1.8;
+  text-transform:uppercase;
+}
+
+h1 {
+  width:100%;
+  margin:30px auto 0;
+  color:var(--dorado-claro);
+  font-size:clamp(23px,8.5vw,100px);
+  font-weight:900;
+  letter-spacing:-.045em;
+  line-height:1.15;
+  white-space:nowrap;
+}
+
+.subtitulo {
+  max-width:700px;
+  margin:20px auto 0;
+  font-size:clamp(16px,3vw,26px);
+  font-weight:600;
+  font-style:italic;
+  line-height:1.55;
+}
+
+.separador {
+  width:min(230px,45%);
+  height:4px;
+  margin:45px auto;
+  background:var(--dorado);
+}
+
+.nivel {
+  width:100%;
+  max-width:620px;
+  margin:auto;
+  padding:20px 10px;
+  border:2px solid var(--dorado);
+  color:var(--dorado);
+  font-size:clamp(13px,2.4vw,21px);
+  font-weight:bold;
+  letter-spacing:2px;
+  line-height:1.7;
+  text-transform:uppercase;
+}
+
+.boton {
+  display:inline-block;
+  border:1px solid var(--dorado);
+  border-radius:6px;
+  background:var(--dorado);
+  color:#101923;
+  padding:17px 30px;
+  margin-top:35px;
+  font-size:17px;
+  font-weight:800;
+  cursor:pointer;
+  transition:.2s;
+}
+
+.boton:hover {
+  background:transparent;
+  color:var(--dorado);
+}
+
+.boton-secundario {
+  background:transparent;
+  color:var(--dorado);
+}
+
+.autor {
+  margin-top:45px;
+  padding-top:20px;
+  border-top:1px solid rgba(216,189,131,.65);
+  color:var(--dorado-claro);
+  font-size:clamp(11px,1.8vw,16px);
+  font-weight:bold;
+  letter-spacing:2px;
+}
+
+/* PANTALLA DE PERSONAJE */
+
+.titulo-pantalla {
+  color:var(--dorado-claro);
+  font-size:clamp(27px,5vw,43px);
+  margin:0 0 12px;
+}
+
+.descripcion {
+  color:var(--suave);
+  line-height:1.6;
+  margin:0 auto 30px;
+  max-width:650px;
+}
+
+.formulario {
+  max-width:650px;
+  margin:auto;
+  text-align:left;
+}
+
+.etiqueta {
+  display:block;
+  color:var(--dorado);
+  font-weight:bold;
+  margin:22px 0 9px;
+}
+
+input, select {
+  display:block;
+  width:100%;
+  padding:15px;
+  border:1px solid #66717b;
+  border-radius:7px;
+  background:#101c29;
+  color:white;
+  font-size:16px;
+  outline:none;
+}
+
+input:focus, select:focus {
+  border-color:var(--dorado);
+  box-shadow:0 0 0 2px rgba(216,189,131,.18);
+}
+
+.opciones-sexo {
+  display:grid;
+  grid-template-columns:1fr 1fr;
+  gap:12px;
+}
+
+.opcion-sexo {
+  padding:20px 10px;
+  border:1px solid #66717b;
+  border-radius:8px;
+  background:#101c29;
+  color:var(--texto);
+  font-size:17px;
+  cursor:pointer;
+}
+
+.opcion-sexo.seleccionado {
+  border:2px solid var(--dorado);
+  background:#26384a;
+  color:var(--dorado-claro);
+}
+
+.icono-sexo {
+  display:block;
+  font-size:36px;
+  margin-bottom:8px;
+}
+
+.vista-personaje {
+  max-width:480px;
+  margin:30px auto 0;
+  padding:25px;
+  border:1px solid rgba(216,189,131,.7);
+  border-radius:10px;
+  background:rgba(20,35,51,.9);
+  text-align:center;
+}
+
+.avatar {
+  font-size:75px;
+  margin-bottom:10px;
+}
+
+.vista-personaje h3 {
+  color:var(--dorado-claro);
+  margin:8px 0;
+  font-size:22px;
+}
+
+.detalle-personaje {
+  color:var(--suave);
+  line-height:1.7;
+}
+
+.mensaje {
+  min-height:24px;
+  margin-top:15px;
+  color:#f2bd8c;
+  text-align:center;
+}
+
+.pie-pantalla {
+  margin-top:35px;
+  color:var(--dorado);
+  font-size:12px;
+  letter-spacing:1px;
+}
+
+footer {
+  padding:22px 12px;
+  background:#080f17;
+  border-top:1px solid rgba(216,189,131,.3);
+  color:var(--suave);
+  text-align:center;
+  font-size:12px;
+}
+
+@media(max-width:600px) {
+  .pantalla { padding:10px; }
+
+  .marco {
+    padding:38px 17px 28px;
+    outline-offset:-8px;
+  }
+
+  .sobretitulo {
+    font-size:11px;
+    letter-spacing:2px;
+  }
+
+  h1 {
+    font-size:clamp(22px,8.5vw,34px);
+    letter-spacing:-.06em;
+  }
+
+  .subtitulo { font-size:16px; }
+
+  .separador { margin:30px auto; }
+
+  .nivel {
+    padding:14px 8px;
+    font-size:12px;
+    letter-spacing:1px;
+  }
+
+  .boton {
+    width:100%;
+    padding:16px 10px;
+    font-size:15px;
+  }
+
+  .autor {
+    font-size:11px;
+    letter-spacing:1px;
+    line-height:1.7;
+  }
+
+  .opcion-sexo { font-size:15px; }
+}
+
+@media(max-width:340px) {
+  h1 { font-size:22px; }
+  .opciones-sexo { gap:7px; }
+}
+</style>
 </head>
 
 <body>
 
-  <main>
+<!-- PANTALLA 1: PORTADA -->
 
-    <!-- PORTADA PRINCIPAL -->
+<section class="pantalla activa" id="portada">
+  <div class="marco">
 
-    <section class="portada" aria-labelledby="titulo">
+    <p class="sobretitulo">Una aventura a través del tiempo</p>
 
-      <div class="marco">
+    <h1>CRONONAUTA</h1>
 
-        <p class="sobretitulo">
-          Una aventura a través del tiempo
-        </p>
+    <p class="subtitulo">
+      Viaja por la Historia. Descubre sus secretos.
+    </p>
 
-        <h1 id="titulo">CRONONAUTA</h1>
+    <div class="separador"></div>
 
-        <p class="subtitulo">
-          Viaja por la Historia. Descubre sus secretos.
-        </p>
+    <div class="nivel">
+      Juego educativo · 1.º de Bachillerato
+    </div>
 
-        <div class="separador"></div>
+    <button class="boton" onclick="mostrarPantalla('personaje')">
+      Descubre Crononauta
+    </button>
 
-        <div class="nivel">
-          Juego educativo · 1.º de Bachillerato
-        </div>
+    <div class="autor">
+      CREADO POR DEHISTORIASYGUERRAS
+    </div>
 
-        <a class="boton" href="#presentacion">
-          Descubre Crononauta
-        </a>
+  </div>
+</section>
 
-        <!-- FIRMA DEL CREADOR -->
 
-        <div class="autor">
-          CREADO POR DEHISTORIASYGUERRAS
-        </div>
+<!-- PANTALLA 2: CREACIÓN DEL PERSONAJE -->
+
+<section class="pantalla" id="personaje">
+  <div class="marco">
+
+    <p class="sobretitulo">Tu historia comienza en el siglo XXI</p>
+
+    <h2 class="titulo-pantalla">Crea tu personaje</h2>
+
+    <p class="descripcion">
+      Antes de viajar al pasado, tendrás que identificarte.
+      Elige tu identidad y prepara tu vestimenta.
+    </p>
+
+    <div class="formulario">
+
+      <label class="etiqueta">1. ¿Quién quieres ser?</label>
+
+      <div class="opciones-sexo">
+
+        <button type="button"
+          class="opcion-sexo seleccionado"
+          id="hombre"
+          onclick="elegirSexo('hombre')">
+          <span class="icono-sexo">👨</span>
+          Hombre
+        </button>
+
+        <button type="button"
+          class="opcion-sexo"
+          id="mujer"
+          onclick="elegirSexo('mujer')">
+          <span class="icono-sexo">👩</span>
+          Mujer
+        </button>
 
       </div>
 
-    </section>
+      <label class="etiqueta" for="nombre">2. Nombre</label>
+      <input id="nombre" type="text"
+        placeholder="Escribe tu nombre"
+        maxlength="30"
+        autocomplete="given-name">
 
-    <!-- PRESENTACIÓN -->
+      <label class="etiqueta" for="apellido">Apellidos</label>
+      <input id="apellido" type="text"
+        placeholder="Escribe tus apellidos"
+        maxlength="50"
+        autocomplete="family-name">
 
-    <section class="contenido" id="presentacion">
+      <label class="etiqueta" for="vestimenta">
+        3. Elige tu vestimenta
+      </label>
 
-      <h2>Tu viaje por la Historia comienza aquí</h2>
+      <select id="vestimenta" onchange="actualizarVista()">
+        <option value="Casual">Ropa casual del siglo XXI</option>
+        <option value="Elegante">Vestimenta elegante</option>
+        <option value="Deportiva">Ropa deportiva</option>
+        <option value="Urbana">Estilo urbano</option>
+        <option value="Aventurera">Ropa de aventura</option>
+        <option value="Formal">Traje formal</option>
+      </select>
 
-      <p>
-        Prepárate para explorar el pasado, conocer otras épocas
-        y poner a prueba tus conocimientos históricos.
-        Una aventura educativa basada en los contenidos
-        de Historia del Mundo Contemporáneo de 1.º de Bachillerato.
-      </p>
+    </div>
 
-    </section>
+    <!-- VISTA PREVIA -->
 
-  </main>
+    <div class="vista-personaje">
 
-  <footer>
-    <p>CRONONAUTA · Proyecto educativo de DeHistoriasyGuerras</p>
-  </footer>
+      <div class="avatar" id="avatar">👨</div>
+
+      <h3 id="nombreVista">Tu personaje</h3>
+
+      <div class="detalle-personaje">
+        <div id="sexoVista">Hombre del siglo XXI</div>
+        <div id="ropaVista">Vestimenta: Casual</div>
+        <div>Época de origen: Siglo XXI</div>
+      </div>
+
+    </div>
+
+    <div class="mensaje" id="mensaje"></div>
+
+    <button class="boton" onclick="crearPersonaje()">
+      Confirmar personaje
+    </button>
+
+    <br>
+
+    <button class="boton boton-secundario"
+      onclick="mostrarPantalla('portada')">
+      Volver a la portada
+    </button>
+
+    <div class="pie-pantalla">
+      CRONONAUTA · DEHISTORIASYGUERRAS
+    </div>
+
+  </div>
+</section>
+
+
+<!-- PANTALLA 3: PERSONAJE CREADO -->
+
+<section class="pantalla" id="confirmacion">
+  <div class="marco">
+
+    <p class="sobretitulo">Identidad confirmada</p>
+
+    <h2 class="titulo-pantalla">¡Ya eres Crononauta!</h2>
+
+    <div class="vista-personaje">
+      <div class="avatar" id="avatarFinal">👨</div>
+      <h3 id="nombreFinal"></h3>
+      <div class="detalle-personaje" id="datosFinales"></div>
+    </div>
+
+    <p class="descripcion" style="margin-top:30px">
+      Tu personaje está preparado.
+      Pronto comenzará su viaje por las grandes épocas de la Historia.
+    </p>
+
+    <button class="boton" onclick="alert('¡Próximamente comenzará tu aventura histórica!')">
+      Comenzar aventura
+    </button>
+
+    <br>
+
+    <button class="boton boton-secundario"
+      onclick="mostrarPantalla('personaje')">
+      Modificar personaje
+    </button>
+
+    <div class="autor">
+      CREADO POR DEHISTORIASYGUERRAS
+    </div>
+
+  </div>
+</section>
+
+
+<footer>
+  CRONONAUTA · Proyecto educativo de DeHistoriasyGuerras
+</footer>
+
+
+<script>
+let sexoElegido = "hombre";
+
+function mostrarPantalla(id) {
+  document.querySelectorAll(".pantalla").forEach(p => {
+    p.classList.remove("activa");
+  });
+
+  document.getElementById(id).classList.add("activa");
+
+  window.scrollTo({top:0, behavior:"smooth"});
+}
+
+function elegirSexo(sexo) {
+  sexoElegido = sexo;
+
+  document.getElementById("hombre")
+    .classList.toggle("seleccionado", sexo === "hombre");
+
+  document.getElementById("mujer")
+    .classList.toggle("seleccionado", sexo === "mujer");
+
+  actualizarVista();
+}
+
+function obtenerAvatar() {
+  return sexoElegido === "hombre" ? "👨" : "👩";
+}
+
+function actualizarVista() {
+  const nombre = document.getElementById("nombre").value.trim();
+  const apellido = document.getElementById("apellido").value.trim();
+  const ropa = document.getElementById("vestimenta").value;
+
+  document.getElementById("avatar").textContent = obtenerAvatar();
+
+  document.getElementById("nombreVista").textContent =
+    (nombre || apellido) ? (nombre + " " + apellido).trim() : "Tu personaje";
+
+  document.getElementById("sexoVista").textContent =
+    (sexoElegido === "hombre" ? "Hombre" : "Mujer") + " del siglo XXI";
+
+  document.getElementById("ropaVista").textContent =
+    "Vestimenta: " + ropa;
+}
+
+document.getElementById("nombre").addEventListener("input", actualizarVista);
+document.getElementById("apellido").addEventListener("input", actualizarVista);
+
+function crearPersonaje() {
+  const nombre = document.getElementById("nombre").value.trim();
+  const apellido = document.getElementById("apellido").value.trim();
+  const ropa = document.getElementById("vestimenta").value;
+
+  const mensaje = document.getElementById("mensaje");
+
+  if (!nombre || !apellido) {
+    mensaje.textContent = "Escribe tu nombre y tus apellidos para continuar.";
+    return;
+  }
+
+  mensaje.textContent = "";
+
+  document.getElementById("avatarFinal").textContent = obtenerAvatar();
+  document.getElementById("nombreFinal").textContent =
+    nombre + " " + apellido;
+
+  document.getElementById("datosFinales").innerHTML =
+    (sexoElegido === "hombre" ? "Hombre" : "Mujer") +
+    " del siglo XXI<br>Vestimenta: " + ropa +
+    "<br>Época de origen: Siglo XXI";
+
+  mostrarPantalla("confirmacion");
+}
+
+actualizarVista();
+</script>
 
 </body>
 </html>
